@@ -2,7 +2,7 @@
   "title": "Backchannel",
   "tag": "Diplomacy clone · online play-by-post",
   "detail": "Seven great powers bargain by letter, then every order resolves at once. Dry political humour.",
-  "status": "hidden",
+  "status": "wip",
   "version": "0.1",
   "order": 100
 }
