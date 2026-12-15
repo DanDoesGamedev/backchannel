@@ -28,7 +28,7 @@ Full plan: [`Backchannel_Development_Plan.pdf`](Backchannel_Development_Plan.pdf
 ## 3. Tone and cast
 - **Vibe:** dark political humour, dry British sarcasm (Yes Minister). Gentlemanly warfare with an almost Cold War feel. 1901 kept.
 - **Rule:** each power's jokes come from how that nation mocks itself, not outsider stereotypes. Stereotype characters only; no real people.
-- **Working names (issue #17):** Brexited Isles, Underprussia, Gall, Roaming Empire, Hapsburger, Oversteppe, Porta Lemon.
+- **Power names (locked 2026-12-15, issue #17):** Brexited Isles, Underprussia, Gall, Roaming Empire, Habsbourgeois, The Everwinter, Sublime Port Authority. See `specs/naming.md` and `data/powers.json`.
 
 | Power | Commander | Self-mockery it draws on |
 |---|---|---|
@@ -37,9 +37,9 @@ Full plan: [`Backchannel_Development_Plan.pdf`](Backchannel_Development_Plan.pdf
 | Underprussia | Colonel Verspätung | Late trains, forms in triplicate (Loriot) |
 | Gall | Général Grognon | Complaining as national sport (râler) |
 | Roaming Empire | Il Commendatore | Art of getting by; short-lived cabinets |
-| Hapsburger | The Duel Monarchs | Viennese grumbling charm plus a gloomy co-monarch; double paperwork |
-| Oversteppe | The Fatalist Marshal | "Avos": hope it works out |
-| Porta Lemon | The Backwards Hodja | Nasreddin Hodja, fine mockery |
+| Habsbourgeois | The Duel Monarchs | Viennese grumbling charm plus a gloomy co-monarch; double paperwork |
+| The Everwinter | The Fatalist Marshal | "Avos": hope it works out |
+| Sublime Port Authority | The Backwards Hodja | Nasreddin Hodja, fine mockery |
 
 Commanders are Advance Wars-like anime portraits (our own designs). They represent players and banter during turn resolution (issues #18 to #21).
 
@@ -47,7 +47,7 @@ Commanders are Advance Wars-like anime portraits (our own designs). They represe
 
 | File | One row is | Key fields |
 |---|---|---|
-| `data/powers.json` | one power | `id`, `name`, `colour`, `commander` |
+| `data/powers.json` | one power | `id`, `power`, `name`, `leader_title` (add `colour`, `commander`) |
 | `data/maps/*.json` | one map | territories, adjacency, coasts, supply and home centres |
 | `data/commanders.json` | one commander | `id`, `power`, `name`, `title`, `palette`, voice notes |
 | `data/lines.json` | one event | commander x event, several lines each |
