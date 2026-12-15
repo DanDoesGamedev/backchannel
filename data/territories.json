@@ -1,0 +1,149 @@
+[
+  {
+    "id": "english-channel",
+    "map_name": "English Channel",
+    "name": "Fog in Channel",
+    "why": "The (apocryphal) headline: \"Fog in Channel; Continent Cut Off\"",
+    "power": "Brexited Isles"
+  },
+  {
+    "id": "north-sea",
+    "map_name": "North Sea",
+    "name": "The Grey Area",
+    "why": "Grey water, grey agreements",
+    "power": "Brexited Isles"
+  },
+  {
+    "id": "irish-sea",
+    "map_name": "Irish Sea",
+    "name": "The Backstop",
+    "why": "A border everyone insists is not a border",
+    "power": "Brexited Isles"
+  },
+  {
+    "id": "mid-atlantic-ocean",
+    "map_name": "Mid-Atlantic Ocean",
+    "name": "The Mid-Atlantic Mumble",
+    "why": "Vast, foggy, and nobody quite commits",
+    "power": "Brexited Isles"
+  },
+  {
+    "id": "gulf-of-lyon",
+    "map_name": "Gulf of Lyon",
+    "name": "Gulf of Lyin'",
+    "why": "Where every naval promise is broken",
+    "power": "Gall"
+  },
+  {
+    "id": "burgundy",
+    "map_name": "Burgundy",
+    "name": "The Disputed Vintage",
+    "why": "Everyone wants it; nobody agrees on the year",
+    "power": "Gall"
+  },
+  {
+    "id": "belgium",
+    "map_name": "Belgium",
+    "name": "The Waffle Zone",
+    "why": "Waffles, and waffling neutrality",
+    "power": "Gall"
+  },
+  {
+    "id": "heligoland-bight",
+    "map_name": "Heligoland Bight",
+    "name": "Heligoland Slight",
+    "why": "Site of the most polite insults",
+    "power": "Underprussia"
+  },
+  {
+    "id": "baltic-sea",
+    "map_name": "Baltic Sea",
+    "name": "The Baltic Bathtub",
+    "why": "Underprussia's water feature: regulated, with opening hours",
+    "power": "Underprussia"
+  },
+  {
+    "id": "ruhr",
+    "map_name": "Ruhr",
+    "name": "The Permit Valley",
+    "why": "Industry runs on forms, in triplicate",
+    "power": "Underprussia"
+  },
+  {
+    "id": "silesia",
+    "map_name": "Silesia",
+    "name": "Silesia, Terms Apply",
+    "why": "Ownership subject to section 4(b)",
+    "power": "Underprussia"
+  },
+  {
+    "id": "galicia",
+    "map_name": "Galicia",
+    "name": "Galicia, Status Unclear",
+    "why": "The classic standoff square; Habsbourgeois shrugs from an armchair",
+    "power": "Habsbourgeois"
+  },
+  {
+    "id": "bohemia",
+    "map_name": "Bohemia",
+    "name": "The Bohemian Armchair",
+    "why": "Comfortable, upholstered, strategically irrelevant",
+    "power": "Habsbourgeois"
+  },
+  {
+    "id": "piedmont",
+    "map_name": "Piedmont",
+    "name": "Piedmont, Coalition Pending",
+    "why": "Government forming; please hold",
+    "power": "Roaming Empire"
+  },
+  {
+    "id": "tuscany",
+    "map_name": "Tuscany",
+    "name": "Tuscany, Under Restoration",
+    "why": "Scaffolding on the whole province",
+    "power": "Roaming Empire"
+  },
+  {
+    "id": "ionian-sea",
+    "map_name": "Ionian Sea",
+    "name": "The Ionian Detour",
+    "why": "All roads lead elsewhere; follow the diversion",
+    "power": "Roaming Empire"
+  },
+  {
+    "id": "gulf-of-bothnia",
+    "map_name": "Gulf of Bothnia",
+    "name": "The Everfrozen Gulf",
+    "why": "Ice from October to whenever",
+    "power": "The Everwinter"
+  },
+  {
+    "id": "barents-sea",
+    "map_name": "Barents Sea",
+    "name": "The Everwinter Sea",
+    "why": "Summer was on a Tuesday",
+    "power": "The Everwinter"
+  },
+  {
+    "id": "black-sea",
+    "map_name": "Black Sea",
+    "name": "The Sublime Puddle",
+    "why": "Two empires, one very polite puddle",
+    "power": "Sublime Port Authority"
+  },
+  {
+    "id": "aegean-sea",
+    "map_name": "Aegean Sea",
+    "name": "The Aegean Backlog",
+    "why": "Ships queue both ways; so do forms",
+    "power": "Sublime Port Authority"
+  },
+  {
+    "id": "ankara",
+    "map_name": "Ankara",
+    "name": "Ankara, Paperwork Pending",
+    "why": "Please take a number; tea is coming",
+    "power": "Sublime Port Authority"
+  }
+]
