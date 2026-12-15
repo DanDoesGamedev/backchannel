@@ -1,85 +1,64 @@
-# GAME NAME — Design
+# Backchannel: Design
 
-> **One line:** what the player does, and why it's fun.
+> **One line:** seven great powers bargain by letter, then every order resolves at once each season; played by post, for dry political laughs.
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
-| wip | evening / weekend | solo / hotseat / online | Vanilla JS + canvas | Game A, Game B |
+| Planned | multi-week (about 8 to 12 weekends) | online async, up to 7 | Vanilla JS + SVG; Cloudflare Worker + Durable Objects (proposed, issue #2) | Diplomacy (board game), clone |
 
-**Kill if:** the test that tells you to stop, in one sentence.
+**Kill if:** players stop sending letters by turn 3.
+
+Full plan: [`Backchannel_Development_Plan.pdf`](Backchannel_Development_Plan.pdf). Tone and cast: [`Backchannel_Tone_and_Cast.pdf`](Backchannel_Tone_and_Cast.pdf). Naming prompt: [`Backchannel_Naming_Prompt.md`](Backchannel_Naming_Prompt.md).
 
 ---
 
 ## 1. Core loop
+- **Hook:** all orders resolve at once, so you must trust (or betray) people you only talk to by letter.
+- **Season:** letters, then secret orders, then resolution, then retreats, then (autumn) builds.
+- **Win state:** hold 18 of the 34 supply centres (classic rule).
+- **Fail state:** lose all your units and centres.
 
-```mermaid
-flowchart LR
-  A[Start] --> B[Player acts] --> C[Game reacts] --> D{Win or lose?}
-  D -- no --> B
-  D -- yes --> E[Score / restart]
-```
+## 2. Decisions made
+- Straight clone: classic Europe map, seven classic powers, standard rules.
+- Own name and own drawn art: no board-game art, no trademarked name.
+- Rules engine is a pure JS module with no UI and no network, tested headless against DATC cases. The same module runs in the browser and in the Worker.
+- Local hotseat build first; server last.
+- Interregnum (economy and politics variant) is a separate game in the hub repo (dandoesgamedev.github.io#214) that will reuse this engine after the first playtest.
 
-- **Hook:** the one rule that makes this different
-- **Fail state:** how you lose
-- **Win state:** how you win
+## 3. Tone and cast
+- **Vibe:** dark political humour, dry British sarcasm (Yes Minister). Gentlemanly warfare with an almost Cold War feel. 1901 kept.
+- **Rule:** each power's jokes come from how that nation mocks itself, not outsider stereotypes. Stereotype characters only; no real people.
+- **Power names (locked 2026-12-15, issue #17):** Brexited Isles, Underprussia, Gall, Roaming Empire, Habsbourgeois, The Everwinter, Sublime Port Authority. See `specs/naming.md` and `data/powers.json`.
 
-## 2. Rules
+| Power | Commander | Self-mockery it draws on |
+|---|---|---|
+| Tutorial host | The Permanent Secretary | Yes Minister civil service |
+| Brexited Isles | The Apologising Admiral | Understatement, self-deprecation |
+| Underprussia | Colonel Verspätung | Late trains, forms in triplicate (Loriot) |
+| Gall | Général Grognon | Complaining as national sport (râler) |
+| Roaming Empire | Il Commendatore | Art of getting by; short-lived cabinets |
+| Habsbourgeois | The Duel Monarchs | Viennese grumbling charm plus a gloomy co-monarch; double paperwork |
+| The Everwinter | The Fatalist Marshal | "Avos": hope it works out |
+| Sublime Port Authority | The Backwards Hodja | Nasreddin Hodja, fine mockery |
 
-### Turn / frame
-- Bullet per rule. Short.
+Commanders are Advance Wars-like anime portraits (our own designs). They represent players and banter during turn resolution (issues #18 to #21).
 
-### Edge cases
-- What happens when two rules collide
-
-## 3. Content as data
-
-Everything the player meets is a row in `data/*.json`. Logic reads rows; it never hard-codes them.
+## 4. Content as data
 
 | File | One row is | Key fields |
 |---|---|---|
-| `data/things.json` | one thing | `id`, `name`, ... |
+| `data/powers.json` | one power | `id`, `power`, `name`, `leader_title` (add `colour`, `commander`) |
+| `data/maps/*.json` | one map | territories, adjacency, coasts, supply and home centres |
+| `data/commanders.json` | one commander | `id`, `power`, `name`, `title`, `palette`, voice notes |
+| `data/lines.json` | one event | commander x event, several lines each |
 
-```json
-{ "id": "example", "name": "Example" }
-```
+## 5. Phases (issue numbers)
 
-### Tunables (`data/tunables.json`)
-
-| Key | Meaning | Start value |
+| Phase | Goal | Issues |
 |---|---|---|
-| `example_speed` | how fast things move | 1.0 |
-
-## 4. Screens
-
-```mermaid
-flowchart LR
-  T[Title] --> P[Play] --> R[Result] --> T
-```
-
-## 5. MVP (first build)
-
-- [ ] Smallest playable thing
-- [ ] ...
-
-## 6. Roadmap
-
-One issue = one thing. Order is a suggestion.
-
-| # | Issue | Status |
-|---|---|---|
-| | MVP | Active |
-
-## 7. Inspiration
-
-From the source notes (brain `projects/gamedev/`). Short quotes only.
-
-- **Note:** `note.md` — what it adds
-- **Prior art:** games that do something similar, and what to take or avoid
-
-## 8. Open questions
-
-- [ ] Question → who/what decides it (playtest, Dan, data)
-
----
-
-Decisions go in [`decisions.md`](decisions.md) (append-only).
+| 0 Decide | Stack, login, classic start data | #2, #3 |
+| 1 Rules | Adjudicator on a 12-territory test map | #4 to #7 |
+| 2 Local play | Classic map, SVG, tap orders, hotseat | #8 to #11 |
+| 3 Online | Matches, hidden orders, deadlines, letters, alerts | #12 to #15 |
+| 3b Tone | Names, cast, portraits, banter, tutorial | #17 to #21 |
+| 4 Test | Seven-player playtest | #16 |
