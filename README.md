@@ -55,6 +55,10 @@ If it covers something of yours:
 | `.github/ISSUE_TEMPLATE/` | **Epic** (one per game) and **Feature** (one thing per issue) |
 | `data/` | Content as JSON (cards, units, levels) and `tunables.json` for feel constants |
 | `scripts/validate-manifest.mjs` | Manifest check, run in CI |
+| `scripts/validate-map.mjs` | Map and start-position check, run in CI (`npm run validate`) |
+| `src/engine/` | Rules engine: adjudicator, retreats, builds. Pure JS, no UI (`npm test`) |
+| `data/maps/test.json` | 14-territory test map (convoy route, split coast) |
+| `data/start.json` | Classic 1901 powers, home centres and starting units |
 | `.github/workflows/deploy.yml` | Check on PRs; check and deploy on `main` |
 
 ## Gameplay screenshots

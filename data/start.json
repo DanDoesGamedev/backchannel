@@ -1,0 +1,169 @@
+{
+  "_note": "Classic 1901 start. Province ids are the standard 3-letter abbreviations, lower-case. Validated against the classic map in issue #8.",
+  "win_centres": 18,
+  "home_centres": {
+    "britain": [
+      "lon",
+      "edi",
+      "lvp"
+    ],
+    "france": [
+      "par",
+      "mar",
+      "bre"
+    ],
+    "germany": [
+      "ber",
+      "kie",
+      "mun"
+    ],
+    "italy": [
+      "rom",
+      "nap",
+      "ven"
+    ],
+    "austria-hungary": [
+      "vie",
+      "bud",
+      "tri"
+    ],
+    "russia": [
+      "mos",
+      "sev",
+      "war",
+      "stp"
+    ],
+    "turkey": [
+      "con",
+      "ank",
+      "smy"
+    ]
+  },
+  "neutral_centres": [
+    "bel",
+    "bul",
+    "den",
+    "gre",
+    "hol",
+    "nwy",
+    "por",
+    "rum",
+    "ser",
+    "spa",
+    "swe",
+    "tun"
+  ],
+  "units": [
+    {
+      "power": "britain",
+      "type": "fleet",
+      "at": "lon"
+    },
+    {
+      "power": "britain",
+      "type": "fleet",
+      "at": "edi"
+    },
+    {
+      "power": "britain",
+      "type": "army",
+      "at": "lvp"
+    },
+    {
+      "power": "france",
+      "type": "fleet",
+      "at": "bre"
+    },
+    {
+      "power": "france",
+      "type": "army",
+      "at": "par"
+    },
+    {
+      "power": "france",
+      "type": "army",
+      "at": "mar"
+    },
+    {
+      "power": "germany",
+      "type": "fleet",
+      "at": "kie"
+    },
+    {
+      "power": "germany",
+      "type": "army",
+      "at": "ber"
+    },
+    {
+      "power": "germany",
+      "type": "army",
+      "at": "mun"
+    },
+    {
+      "power": "italy",
+      "type": "fleet",
+      "at": "nap"
+    },
+    {
+      "power": "italy",
+      "type": "army",
+      "at": "rom"
+    },
+    {
+      "power": "italy",
+      "type": "army",
+      "at": "ven"
+    },
+    {
+      "power": "austria-hungary",
+      "type": "army",
+      "at": "vie"
+    },
+    {
+      "power": "austria-hungary",
+      "type": "army",
+      "at": "bud"
+    },
+    {
+      "power": "austria-hungary",
+      "type": "fleet",
+      "at": "tri"
+    },
+    {
+      "power": "russia",
+      "type": "army",
+      "at": "mos"
+    },
+    {
+      "power": "russia",
+      "type": "army",
+      "at": "war"
+    },
+    {
+      "power": "russia",
+      "type": "fleet",
+      "at": "sev"
+    },
+    {
+      "power": "russia",
+      "type": "fleet",
+      "at": "stp",
+      "coast": "sc"
+    },
+    {
+      "power": "turkey",
+      "type": "fleet",
+      "at": "ank"
+    },
+    {
+      "power": "turkey",
+      "type": "army",
+      "at": "con"
+    },
+    {
+      "power": "turkey",
+      "type": "army",
+      "at": "smy"
+    }
+  ]
+}
