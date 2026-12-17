@@ -1,0 +1,9 @@
+{
+  "name": "backchannel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-manifest.mjs && node scripts/validate-map.mjs data/maps/test.json --start data/start.json"
+  }
+}
