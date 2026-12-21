@@ -56,8 +56,11 @@ If it covers something of yours:
 | `data/` | Content as JSON (cards, units, levels) and `tunables.json` for feel constants |
 | `scripts/validate-manifest.mjs` | Manifest check, run in CI |
 | `scripts/validate-map.mjs` | Map and start-position check, run in CI (`npm run validate`) |
+| `game.js`, `style.css` | Pass-and-play app (menu, orders, retreats, builds, results) |
+| `src/ui/` | SVG board (`mapview.js`), outline generator (`voronoi.js`), order entry state machine (`entry.js`) |
 | `src/engine/` | Rules engine: adjudicator, retreats, builds. Pure JS, no UI (`npm test`) |
 | `data/maps/test.json` | 14-territory test map (convoy route, split coast) |
+| `data/maps/classic.json` | Classic Europe: 75 territories, 34 centres, split coasts |
 | `data/start.json` | Classic 1901 powers, home centres and starting units |
 | `.github/workflows/deploy.yml` | Check on PRs; check and deploy on `main` |
 

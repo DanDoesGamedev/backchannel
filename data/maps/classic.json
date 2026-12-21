@@ -1,0 +1,1547 @@
+{
+ "id": "classic",
+ "name": "Classic Europe",
+ "win_centres": 18,
+ "view": [
+  1000,
+  760
+ ],
+ "expect": {
+  "supply_centres": 34,
+  "home_centres": {
+   "britain": 3,
+   "france": 3,
+   "germany": 3,
+   "italy": 3,
+   "austria-hungary": 3,
+   "russia": 4,
+   "turkey": 3
+  }
+ },
+ "territories": {
+  "adr": {
+   "name": "Adriatic Sea",
+   "type": "sea",
+   "fleet": [
+    "alb",
+    "apu",
+    "ion",
+    "tri",
+    "ven"
+   ],
+   "pos": [
+    575,
+    560
+   ]
+  },
+  "aeg": {
+   "name": "Aegean Sea",
+   "type": "sea",
+   "fleet": [
+    "bul/sc",
+    "con",
+    "eas",
+    "gre",
+    "ion",
+    "smy"
+   ],
+   "pos": [
+    745,
+    645
+   ]
+  },
+  "bal": {
+   "name": "Baltic Sea",
+   "type": "sea",
+   "fleet": [
+    "ber",
+    "bot",
+    "den",
+    "kie",
+    "lvn",
+    "pru",
+    "swe"
+   ],
+   "pos": [
+    610,
+    260
+   ]
+  },
+  "bar": {
+   "name": "Barents Sea",
+   "type": "sea",
+   "fleet": [
+    "nwg",
+    "nwy",
+    "stp/nc"
+   ],
+   "pos": [
+    750,
+    35
+   ]
+  },
+  "bla": {
+   "name": "Black Sea",
+   "type": "sea",
+   "fleet": [
+    "ank",
+    "arm",
+    "bul/ec",
+    "con",
+    "rum",
+    "sev"
+   ],
+   "pos": [
+    835,
+    465
+   ]
+  },
+  "bot": {
+   "name": "Gulf of Bothnia",
+   "type": "sea",
+   "fleet": [
+    "bal",
+    "fin",
+    "lvn",
+    "stp/sc",
+    "swe"
+   ],
+   "pos": [
+    635,
+    200
+   ]
+  },
+  "eas": {
+   "name": "Eastern Mediterranean",
+   "type": "sea",
+   "fleet": [
+    "aeg",
+    "ion",
+    "smy",
+    "syr"
+   ],
+   "pos": [
+    850,
+    705
+   ]
+  },
+  "eng": {
+   "name": "English Channel",
+   "type": "sea",
+   "fleet": [
+    "bel",
+    "bre",
+    "iri",
+    "lon",
+    "mid",
+    "nth",
+    "pic",
+    "wal"
+   ],
+   "pos": [
+    280,
+    375
+   ]
+  },
+  "gol": {
+   "name": "Gulf of Lyon",
+   "type": "sea",
+   "fleet": [
+    "mar",
+    "pie",
+    "spa/sc",
+    "tus",
+    "tys",
+    "wes"
+   ],
+   "pos": [
+    360,
+    575
+   ]
+  },
+  "hel": {
+   "name": "Heligoland Bight",
+   "type": "sea",
+   "fleet": [
+    "den",
+    "hol",
+    "kie",
+    "nth"
+   ],
+   "pos": [
+    435,
+    270
+   ]
+  },
+  "ion": {
+   "name": "Ionian Sea",
+   "type": "sea",
+   "fleet": [
+    "adr",
+    "aeg",
+    "alb",
+    "apu",
+    "eas",
+    "gre",
+    "nap",
+    "tun",
+    "tys"
+   ],
+   "pos": [
+    600,
+    705
+   ]
+  },
+  "iri": {
+   "name": "Irish Sea",
+   "type": "sea",
+   "fleet": [
+    "eng",
+    "lvp",
+    "mid",
+    "nao",
+    "wal"
+   ],
+   "pos": [
+    150,
+    275
+   ]
+  },
+  "mid": {
+   "name": "Mid-Atlantic Ocean",
+   "type": "sea",
+   "fleet": [
+    "bre",
+    "eng",
+    "gas",
+    "iri",
+    "naf",
+    "nao",
+    "por",
+    "spa/nc",
+    "spa/sc",
+    "wes"
+   ],
+   "pos": [
+    100,
+    470
+   ]
+  },
+  "nao": {
+   "name": "North Atlantic Ocean",
+   "type": "sea",
+   "fleet": [
+    "cly",
+    "iri",
+    "lvp",
+    "mid",
+    "nwg"
+   ],
+   "pos": [
+    80,
+    160
+   ]
+  },
+  "nth": {
+   "name": "North Sea",
+   "type": "sea",
+   "fleet": [
+    "bel",
+    "den",
+    "eng",
+    "edi",
+    "hel",
+    "hol",
+    "lon",
+    "nwg",
+    "nwy",
+    "ska",
+    "yor"
+   ],
+   "pos": [
+    375,
+    235
+   ]
+  },
+  "nwg": {
+   "name": "Norwegian Sea",
+   "type": "sea",
+   "fleet": [
+    "bar",
+    "cly",
+    "edi",
+    "nao",
+    "nth",
+    "nwy"
+   ],
+   "pos": [
+    300,
+    90
+   ]
+  },
+  "ska": {
+   "name": "Skagerrak",
+   "type": "sea",
+   "fleet": [
+    "den",
+    "nth",
+    "nwy",
+    "swe"
+   ],
+   "pos": [
+    500,
+    200
+   ]
+  },
+  "tys": {
+   "name": "Tyrrhenian Sea",
+   "type": "sea",
+   "fleet": [
+    "gol",
+    "ion",
+    "nap",
+    "rom",
+    "tun",
+    "tus",
+    "wes"
+   ],
+   "pos": [
+    430,
+    665
+   ]
+  },
+  "wes": {
+   "name": "Western Mediterranean",
+   "type": "sea",
+   "fleet": [
+    "gol",
+    "mid",
+    "naf",
+    "spa/sc",
+    "tun",
+    "tys"
+   ],
+   "pos": [
+    300,
+    655
+   ]
+  },
+  "boh": {
+   "name": "Bohemia",
+   "type": "land",
+   "army": [
+    "gal",
+    "mun",
+    "sil",
+    "tyr",
+    "vie"
+   ],
+   "pos": [
+    535,
+    410
+   ]
+  },
+  "bud": {
+   "name": "Budapest",
+   "type": "land",
+   "army": [
+    "gal",
+    "rum",
+    "ser",
+    "tri",
+    "vie"
+   ],
+   "pos": [
+    640,
+    455
+   ],
+   "supply": true,
+   "home": "austria-hungary"
+  },
+  "bur": {
+   "name": "Burgundy",
+   "type": "land",
+   "army": [
+    "bel",
+    "gas",
+    "mar",
+    "mun",
+    "par",
+    "pic",
+    "ruh"
+   ],
+   "pos": [
+    375,
+    440
+   ]
+  },
+  "gal": {
+   "name": "Galicia",
+   "type": "land",
+   "army": [
+    "boh",
+    "bud",
+    "rum",
+    "sil",
+    "ukr",
+    "vie",
+    "war"
+   ],
+   "pos": [
+    665,
+    385
+   ]
+  },
+  "mos": {
+   "name": "Moscow",
+   "type": "land",
+   "army": [
+    "lvn",
+    "sev",
+    "stp",
+    "ukr",
+    "war"
+   ],
+   "pos": [
+    790,
+    260
+   ],
+   "supply": true,
+   "home": "russia"
+  },
+  "mun": {
+   "name": "Munich",
+   "type": "land",
+   "army": [
+    "ber",
+    "boh",
+    "bur",
+    "kie",
+    "ruh",
+    "sil",
+    "tyr"
+   ],
+   "pos": [
+    480,
+    420
+   ],
+   "supply": true,
+   "home": "germany"
+  },
+  "par": {
+   "name": "Paris",
+   "type": "land",
+   "army": [
+    "bre",
+    "bur",
+    "gas",
+    "pic"
+   ],
+   "pos": [
+    325,
+    425
+   ],
+   "supply": true,
+   "home": "france"
+  },
+  "ruh": {
+   "name": "Ruhr",
+   "type": "land",
+   "army": [
+    "bel",
+    "bur",
+    "hol",
+    "kie",
+    "mun"
+   ],
+   "pos": [
+    430,
+    385
+   ]
+  },
+  "ser": {
+   "name": "Serbia",
+   "type": "land",
+   "army": [
+    "alb",
+    "bud",
+    "bul",
+    "gre",
+    "rum",
+    "tri"
+   ],
+   "pos": [
+    640,
+    525
+   ],
+   "supply": true
+  },
+  "sil": {
+   "name": "Silesia",
+   "type": "land",
+   "army": [
+    "ber",
+    "boh",
+    "gal",
+    "mun",
+    "pru",
+    "war"
+   ],
+   "pos": [
+    590,
+    365
+   ]
+  },
+  "tyr": {
+   "name": "Tyrolia",
+   "type": "land",
+   "army": [
+    "boh",
+    "mun",
+    "pie",
+    "tri",
+    "ven",
+    "vie"
+   ],
+   "pos": [
+    480,
+    465
+   ]
+  },
+  "ukr": {
+   "name": "Ukraine",
+   "type": "land",
+   "army": [
+    "gal",
+    "mos",
+    "rum",
+    "sev",
+    "war"
+   ],
+   "pos": [
+    780,
+    350
+   ]
+  },
+  "vie": {
+   "name": "Vienna",
+   "type": "land",
+   "army": [
+    "boh",
+    "bud",
+    "gal",
+    "tri",
+    "tyr"
+   ],
+   "pos": [
+    575,
+    440
+   ],
+   "supply": true,
+   "home": "austria-hungary"
+  },
+  "war": {
+   "name": "Warsaw",
+   "type": "land",
+   "army": [
+    "gal",
+    "lvn",
+    "mos",
+    "pru",
+    "sil",
+    "ukr"
+   ],
+   "pos": [
+    685,
+    335
+   ],
+   "supply": true,
+   "home": "russia"
+  },
+  "alb": {
+   "name": "Albania",
+   "type": "coast",
+   "army": [
+    "gre",
+    "ser",
+    "tri"
+   ],
+   "fleet": [
+    "adr",
+    "gre",
+    "ion",
+    "tri"
+   ],
+   "pos": [
+    625,
+    590
+   ]
+  },
+  "ank": {
+   "name": "Ankara",
+   "type": "coast",
+   "army": [
+    "arm",
+    "con",
+    "smy"
+   ],
+   "fleet": [
+    "arm",
+    "bla",
+    "con"
+   ],
+   "pos": [
+    880,
+    520
+   ],
+   "supply": true,
+   "home": "turkey"
+  },
+  "apu": {
+   "name": "Apulia",
+   "type": "coast",
+   "army": [
+    "nap",
+    "rom",
+    "ven"
+   ],
+   "fleet": [
+    "adr",
+    "ion",
+    "nap",
+    "ven"
+   ],
+   "pos": [
+    545,
+    600
+   ]
+  },
+  "arm": {
+   "name": "Armenia",
+   "type": "coast",
+   "army": [
+    "ank",
+    "sev",
+    "smy",
+    "syr"
+   ],
+   "fleet": [
+    "ank",
+    "bla",
+    "sev"
+   ],
+   "pos": [
+    950,
+    500
+   ]
+  },
+  "bel": {
+   "name": "Belgium",
+   "type": "coast",
+   "army": [
+    "bur",
+    "hol",
+    "pic",
+    "ruh"
+   ],
+   "fleet": [
+    "eng",
+    "hol",
+    "nth",
+    "pic"
+   ],
+   "pos": [
+    385,
+    360
+   ],
+   "supply": true
+  },
+  "ber": {
+   "name": "Berlin",
+   "type": "coast",
+   "army": [
+    "kie",
+    "mun",
+    "pru",
+    "sil"
+   ],
+   "fleet": [
+    "bal",
+    "kie",
+    "pru"
+   ],
+   "pos": [
+    555,
+    310
+   ],
+   "supply": true,
+   "home": "germany"
+  },
+  "bre": {
+   "name": "Brest",
+   "type": "coast",
+   "army": [
+    "gas",
+    "par",
+    "pic"
+   ],
+   "fleet": [
+    "eng",
+    "gas",
+    "mid",
+    "pic"
+   ],
+   "pos": [
+    235,
+    410
+   ],
+   "supply": true,
+   "home": "france"
+  },
+  "cly": {
+   "name": "Clyde",
+   "type": "coast",
+   "army": [
+    "edi",
+    "lvp"
+   ],
+   "fleet": [
+    "edi",
+    "lvp",
+    "nao",
+    "nwg"
+   ],
+   "pos": [
+    215,
+    190
+   ]
+  },
+  "con": {
+   "name": "Constantinople",
+   "type": "coast",
+   "army": [
+    "ank",
+    "bul",
+    "smy"
+   ],
+   "fleet": [
+    "aeg",
+    "ank",
+    "bla",
+    "bul/ec",
+    "bul/sc",
+    "smy"
+   ],
+   "pos": [
+    790,
+    560
+   ],
+   "supply": true,
+   "home": "turkey"
+  },
+  "den": {
+   "name": "Denmark",
+   "type": "coast",
+   "army": [
+    "kie",
+    "swe"
+   ],
+   "fleet": [
+    "bal",
+    "hel",
+    "kie",
+    "nth",
+    "ska",
+    "swe"
+   ],
+   "pos": [
+    490,
+    255
+   ],
+   "supply": true
+  },
+  "edi": {
+   "name": "Edinburgh",
+   "type": "coast",
+   "army": [
+    "cly",
+    "lvp",
+    "yor"
+   ],
+   "fleet": [
+    "cly",
+    "nth",
+    "nwg",
+    "yor"
+   ],
+   "pos": [
+    265,
+    205
+   ],
+   "supply": true,
+   "home": "britain"
+  },
+  "fin": {
+   "name": "Finland",
+   "type": "coast",
+   "army": [
+    "nwy",
+    "stp",
+    "swe"
+   ],
+   "fleet": [
+    "bot",
+    "stp/sc",
+    "swe"
+   ],
+   "pos": [
+    650,
+    125
+   ]
+  },
+  "gas": {
+   "name": "Gascony",
+   "type": "coast",
+   "army": [
+    "bre",
+    "bur",
+    "mar",
+    "par",
+    "spa"
+   ],
+   "fleet": [
+    "bre",
+    "mid",
+    "spa/nc"
+   ],
+   "pos": [
+    270,
+    470
+   ]
+  },
+  "gre": {
+   "name": "Greece",
+   "type": "coast",
+   "army": [
+    "alb",
+    "bul",
+    "ser"
+   ],
+   "fleet": [
+    "aeg",
+    "alb",
+    "bul/sc",
+    "ion"
+   ],
+   "pos": [
+    665,
+    630
+   ],
+   "supply": true
+  },
+  "hol": {
+   "name": "Holland",
+   "type": "coast",
+   "army": [
+    "bel",
+    "kie",
+    "ruh"
+   ],
+   "fleet": [
+    "bel",
+    "hel",
+    "kie",
+    "nth"
+   ],
+   "pos": [
+    415,
+    320
+   ],
+   "supply": true
+  },
+  "kie": {
+   "name": "Kiel",
+   "type": "coast",
+   "army": [
+    "ber",
+    "den",
+    "hol",
+    "mun",
+    "ruh"
+   ],
+   "fleet": [
+    "bal",
+    "ber",
+    "den",
+    "hel",
+    "hol"
+   ],
+   "pos": [
+    470,
+    305
+   ],
+   "supply": true,
+   "home": "germany"
+  },
+  "lvp": {
+   "name": "Liverpool",
+   "type": "coast",
+   "army": [
+    "cly",
+    "edi",
+    "wal",
+    "yor"
+   ],
+   "fleet": [
+    "cly",
+    "iri",
+    "nao",
+    "wal"
+   ],
+   "pos": [
+    225,
+    250
+   ],
+   "supply": true,
+   "home": "britain"
+  },
+  "lvn": {
+   "name": "Livonia",
+   "type": "coast",
+   "army": [
+    "mos",
+    "pru",
+    "stp",
+    "war"
+   ],
+   "fleet": [
+    "bal",
+    "bot",
+    "pru",
+    "stp/sc"
+   ],
+   "pos": [
+    710,
+    260
+   ]
+  },
+  "lon": {
+   "name": "London",
+   "type": "coast",
+   "army": [
+    "wal",
+    "yor"
+   ],
+   "fleet": [
+    "eng",
+    "nth",
+    "wal",
+    "yor"
+   ],
+   "pos": [
+    285,
+    315
+   ],
+   "supply": true,
+   "home": "britain"
+  },
+  "mar": {
+   "name": "Marseilles",
+   "type": "coast",
+   "army": [
+    "bur",
+    "gas",
+    "pie",
+    "spa"
+   ],
+   "fleet": [
+    "gol",
+    "pie",
+    "spa/sc"
+   ],
+   "pos": [
+    355,
+    505
+   ],
+   "supply": true,
+   "home": "france"
+  },
+  "naf": {
+   "name": "North Africa",
+   "type": "coast",
+   "army": [
+    "tun"
+   ],
+   "fleet": [
+    "mid",
+    "tun",
+    "wes"
+   ],
+   "pos": [
+    230,
+    705
+   ]
+  },
+  "nap": {
+   "name": "Naples",
+   "type": "coast",
+   "army": [
+    "apu",
+    "rom"
+   ],
+   "fleet": [
+    "apu",
+    "ion",
+    "rom",
+    "tys"
+   ],
+   "pos": [
+    520,
+    660
+   ],
+   "supply": true,
+   "home": "italy"
+  },
+  "nwy": {
+   "name": "Norway",
+   "type": "coast",
+   "army": [
+    "fin",
+    "stp",
+    "swe"
+   ],
+   "fleet": [
+    "bar",
+    "nth",
+    "nwg",
+    "ska",
+    "stp/nc",
+    "swe"
+   ],
+   "pos": [
+    480,
+    115
+   ],
+   "supply": true
+  },
+  "pic": {
+   "name": "Picardy",
+   "type": "coast",
+   "army": [
+    "bel",
+    "bre",
+    "bur",
+    "par"
+   ],
+   "fleet": [
+    "bel",
+    "bre",
+    "eng"
+   ],
+   "pos": [
+    335,
+    385
+   ]
+  },
+  "pie": {
+   "name": "Piedmont",
+   "type": "coast",
+   "army": [
+    "mar",
+    "tus",
+    "tyr",
+    "ven"
+   ],
+   "fleet": [
+    "gol",
+    "mar",
+    "tus"
+   ],
+   "pos": [
+    415,
+    515
+   ]
+  },
+  "por": {
+   "name": "Portugal",
+   "type": "coast",
+   "army": [
+    "spa"
+   ],
+   "fleet": [
+    "mid",
+    "spa/nc",
+    "spa/sc"
+   ],
+   "pos": [
+    140,
+    545
+   ],
+   "supply": true
+  },
+  "pru": {
+   "name": "Prussia",
+   "type": "coast",
+   "army": [
+    "ber",
+    "lvn",
+    "sil",
+    "war"
+   ],
+   "fleet": [
+    "bal",
+    "ber",
+    "lvn"
+   ],
+   "pos": [
+    640,
+    305
+   ]
+  },
+  "rom": {
+   "name": "Rome",
+   "type": "coast",
+   "army": [
+    "apu",
+    "nap",
+    "tus",
+    "ven"
+   ],
+   "fleet": [
+    "nap",
+    "tus",
+    "tys"
+   ],
+   "pos": [
+    480,
+    615
+   ],
+   "supply": true,
+   "home": "italy"
+  },
+  "rum": {
+   "name": "Rumania",
+   "type": "coast",
+   "army": [
+    "bud",
+    "bul",
+    "gal",
+    "ser",
+    "sev",
+    "ukr"
+   ],
+   "fleet": [
+    "bla",
+    "bul/ec",
+    "sev"
+   ],
+   "pos": [
+    745,
+    455
+   ],
+   "supply": true
+  },
+  "sev": {
+   "name": "Sevastopol",
+   "type": "coast",
+   "army": [
+    "arm",
+    "mos",
+    "rum",
+    "ukr"
+   ],
+   "fleet": [
+    "arm",
+    "bla",
+    "rum"
+   ],
+   "pos": [
+    860,
+    375
+   ],
+   "supply": true,
+   "home": "russia"
+  },
+  "smy": {
+   "name": "Smyrna",
+   "type": "coast",
+   "army": [
+    "ank",
+    "arm",
+    "con",
+    "syr"
+   ],
+   "fleet": [
+    "aeg",
+    "con",
+    "eas",
+    "syr"
+   ],
+   "pos": [
+    850,
+    590
+   ],
+   "supply": true,
+   "home": "turkey"
+  },
+  "swe": {
+   "name": "Sweden",
+   "type": "coast",
+   "army": [
+    "den",
+    "fin",
+    "nwy"
+   ],
+   "fleet": [
+    "bal",
+    "bot",
+    "den",
+    "fin",
+    "nwy",
+    "ska"
+   ],
+   "pos": [
+    565,
+    155
+   ],
+   "supply": true
+  },
+  "syr": {
+   "name": "Syria",
+   "type": "coast",
+   "army": [
+    "arm",
+    "smy"
+   ],
+   "fleet": [
+    "eas",
+    "smy"
+   ],
+   "pos": [
+    950,
+    640
+   ]
+  },
+  "tri": {
+   "name": "Trieste",
+   "type": "coast",
+   "army": [
+    "alb",
+    "bud",
+    "ser",
+    "tyr",
+    "ven",
+    "vie"
+   ],
+   "fleet": [
+    "adr",
+    "alb",
+    "ven"
+   ],
+   "pos": [
+    560,
+    515
+   ],
+   "supply": true,
+   "home": "austria-hungary"
+  },
+  "tun": {
+   "name": "Tunis",
+   "type": "coast",
+   "army": [
+    "naf"
+   ],
+   "fleet": [
+    "ion",
+    "naf",
+    "tys",
+    "wes"
+   ],
+   "pos": [
+    385,
+    715
+   ],
+   "supply": true
+  },
+  "tus": {
+   "name": "Tuscany",
+   "type": "coast",
+   "army": [
+    "pie",
+    "rom",
+    "ven"
+   ],
+   "fleet": [
+    "gol",
+    "pie",
+    "rom",
+    "tys"
+   ],
+   "pos": [
+    445,
+    565
+   ]
+  },
+  "ven": {
+   "name": "Venice",
+   "type": "coast",
+   "army": [
+    "apu",
+    "pie",
+    "rom",
+    "tri",
+    "tus",
+    "tyr"
+   ],
+   "fleet": [
+    "adr",
+    "apu",
+    "tri"
+   ],
+   "pos": [
+    495,
+    510
+   ],
+   "supply": true,
+   "home": "italy"
+  },
+  "wal": {
+   "name": "Wales",
+   "type": "coast",
+   "army": [
+    "lon",
+    "lvp",
+    "yor"
+   ],
+   "fleet": [
+    "eng",
+    "iri",
+    "lon",
+    "lvp"
+   ],
+   "pos": [
+    225,
+    305
+   ]
+  },
+  "yor": {
+   "name": "Yorkshire",
+   "type": "coast",
+   "army": [
+    "edi",
+    "lon",
+    "lvp",
+    "wal"
+   ],
+   "fleet": [
+    "edi",
+    "lon",
+    "nth"
+   ],
+   "pos": [
+    285,
+    258
+   ]
+  },
+  "bul": {
+   "name": "Bulgaria",
+   "type": "coast",
+   "split": true,
+   "army": [
+    "con",
+    "gre",
+    "rum",
+    "ser"
+   ],
+   "fleet": {
+    "ec": [
+     "bla",
+     "con",
+     "rum"
+    ],
+    "sc": [
+     "aeg",
+     "con",
+     "gre"
+    ]
+   },
+   "pos": [
+    730,
+    525
+   ],
+   "supply": true
+  },
+  "spa": {
+   "name": "Spain",
+   "type": "coast",
+   "split": true,
+   "army": [
+    "gas",
+    "mar",
+    "por"
+   ],
+   "fleet": {
+    "nc": [
+     "gas",
+     "mid",
+     "por"
+    ],
+    "sc": [
+     "gol",
+     "mar",
+     "mid",
+     "por",
+     "wes"
+    ]
+   },
+   "pos": [
+    215,
+    550
+   ],
+   "supply": true
+  },
+  "stp": {
+   "name": "St Petersburg",
+   "type": "coast",
+   "split": true,
+   "army": [
+    "fin",
+    "lvn",
+    "mos",
+    "nwy"
+   ],
+   "fleet": {
+    "nc": [
+     "bar",
+     "nwy"
+    ],
+    "sc": [
+     "bot",
+     "fin",
+     "lvn"
+    ]
+   },
+   "pos": [
+    770,
+    105
+   ],
+   "supply": true,
+   "home": "russia"
+  }
+ },
+ "start": {
+  "units": [
+   {
+    "power": "britain",
+    "type": "fleet",
+    "at": "lon"
+   },
+   {
+    "power": "britain",
+    "type": "fleet",
+    "at": "edi"
+   },
+   {
+    "power": "britain",
+    "type": "army",
+    "at": "lvp"
+   },
+   {
+    "power": "france",
+    "type": "fleet",
+    "at": "bre"
+   },
+   {
+    "power": "france",
+    "type": "army",
+    "at": "par"
+   },
+   {
+    "power": "france",
+    "type": "army",
+    "at": "mar"
+   },
+   {
+    "power": "germany",
+    "type": "fleet",
+    "at": "kie"
+   },
+   {
+    "power": "germany",
+    "type": "army",
+    "at": "ber"
+   },
+   {
+    "power": "germany",
+    "type": "army",
+    "at": "mun"
+   },
+   {
+    "power": "italy",
+    "type": "fleet",
+    "at": "nap"
+   },
+   {
+    "power": "italy",
+    "type": "army",
+    "at": "rom"
+   },
+   {
+    "power": "italy",
+    "type": "army",
+    "at": "ven"
+   },
+   {
+    "power": "austria-hungary",
+    "type": "army",
+    "at": "vie"
+   },
+   {
+    "power": "austria-hungary",
+    "type": "army",
+    "at": "bud"
+   },
+   {
+    "power": "austria-hungary",
+    "type": "fleet",
+    "at": "tri"
+   },
+   {
+    "power": "russia",
+    "type": "army",
+    "at": "mos"
+   },
+   {
+    "power": "russia",
+    "type": "army",
+    "at": "war"
+   },
+   {
+    "power": "russia",
+    "type": "fleet",
+    "at": "sev"
+   },
+   {
+    "power": "russia",
+    "type": "fleet",
+    "at": "stp",
+    "coast": "sc"
+   },
+   {
+    "power": "turkey",
+    "type": "fleet",
+    "at": "ank"
+   },
+   {
+    "power": "turkey",
+    "type": "army",
+    "at": "con"
+   },
+   {
+    "power": "turkey",
+    "type": "army",
+    "at": "smy"
+   }
+  ]
+ }
+}

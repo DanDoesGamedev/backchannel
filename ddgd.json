@@ -1,8 +1,29 @@
 {
   "title": "Backchannel",
-  "tag": "Diplomacy clone · online play-by-post",
-  "detail": "Seven great powers bargain by letter, then every order resolves at once. Dry political humour.",
-  "status": "wip",
-  "version": "0.1",
-  "order": 100
+  "tag": "Diplomacy clone \u00b7 online play-by-post",
+  "detail": "Seven great powers bargain by letter, then every order resolves at once. Pass-and-play on one device. Dry political humour.",
+  "status": "live",
+  "version": "1.0",
+  "order": 100,
+  "shots": {
+    "steps": [
+      {
+        "text": "Classic Europe"
+      },
+      {
+        "click": ".pass .primary"
+      },
+      {
+        "wait": 600
+      }
+    ],
+    "count": 3,
+    "every": 2500,
+    "between": [
+      {
+        "click": ".zoom button"
+      }
+    ],
+    "clip": "#board"
+  }
 }
