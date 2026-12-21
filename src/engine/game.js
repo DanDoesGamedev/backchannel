@@ -98,6 +98,10 @@ function afterAutumn(map, state) {
 const nextYear = s => ({ ...s, year: s.year + 1, season: 'spring', phase: 'orders', adjust: {}, dislodged: [], standoffs: [] });
 
 // ---- builds and disbands ----
+// Free home centres a power may build in right now.
+export const buildSites = (map, state, power) =>
+  homeCentres(map, power).filter(id => state.centres[id] === power && !state.units.some(u => u.at === id));
+
 // orders: { type:'build', unitType:'army'|'fleet', at, coast? } | { type:'disband', at }
 function resolveBuilds(map, state, orders) {
   let units = [...state.units];

@@ -30,7 +30,7 @@ jobs:
       - name: Validate ddgd.json
         run: node scripts/validate-manifest.mjs
       - name: Validate map data
-        run: node scripts/validate-map.mjs data/maps/test.json --start data/start.json
+        run: node scripts/validate-map.mjs data/maps/test.json data/maps/classic.json --start data/start.json
       - name: Run tests (if the game has any)
         run: |
           if [ -f package.json ] && grep -q '"test"' package.json; then
