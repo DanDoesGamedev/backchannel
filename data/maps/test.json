@@ -1,0 +1,221 @@
+{
+  "id": "test",
+  "name": "Test map",
+  "win_centres": 4,
+  "expect": {
+    "supply_centres": 6,
+    "home_centres": {
+      "britain": 1,
+      "france": 2,
+      "germany": 2
+    }
+  },
+  "territories": {
+    "nth": {
+      "name": "North Sea",
+      "type": "sea",
+      "fleet": [
+        "eng",
+        "lon",
+        "bel",
+        "hol",
+        "kie"
+      ]
+    },
+    "eng": {
+      "name": "English Channel",
+      "type": "sea",
+      "fleet": [
+        "nth",
+        "mid",
+        "lon",
+        "bre",
+        "bel"
+      ]
+    },
+    "mid": {
+      "name": "Mid-Atlantic",
+      "type": "sea",
+      "fleet": [
+        "eng",
+        "bre",
+        "gas",
+        "spa/nc",
+        "spa/sc"
+      ]
+    },
+    "lon": {
+      "name": "London",
+      "type": "coast",
+      "supply": true,
+      "home": "britain",
+      "army": [],
+      "fleet": [
+        "nth",
+        "eng"
+      ]
+    },
+    "bre": {
+      "name": "Brest",
+      "type": "coast",
+      "supply": true,
+      "home": "france",
+      "army": [
+        "par",
+        "gas"
+      ],
+      "fleet": [
+        "eng",
+        "mid",
+        "gas"
+      ]
+    },
+    "par": {
+      "name": "Paris",
+      "type": "land",
+      "supply": true,
+      "home": "france",
+      "army": [
+        "bre",
+        "gas",
+        "bur"
+      ]
+    },
+    "gas": {
+      "name": "Gascony",
+      "type": "coast",
+      "army": [
+        "bre",
+        "par",
+        "bur",
+        "spa"
+      ],
+      "fleet": [
+        "bre",
+        "mid",
+        "spa/nc"
+      ]
+    },
+    "bur": {
+      "name": "Burgundy",
+      "type": "land",
+      "army": [
+        "par",
+        "gas",
+        "bel",
+        "mun"
+      ]
+    },
+    "spa": {
+      "name": "Spain",
+      "type": "coast",
+      "split": true,
+      "army": [
+        "gas"
+      ],
+      "fleet": {
+        "nc": [
+          "mid",
+          "gas"
+        ],
+        "sc": [
+          "mid"
+        ]
+      }
+    },
+    "bel": {
+      "name": "Belgium",
+      "type": "coast",
+      "supply": true,
+      "army": [
+        "bur",
+        "hol"
+      ],
+      "fleet": [
+        "nth",
+        "eng",
+        "hol"
+      ]
+    },
+    "hol": {
+      "name": "Holland",
+      "type": "coast",
+      "army": [
+        "bel",
+        "kie"
+      ],
+      "fleet": [
+        "nth",
+        "bel",
+        "kie"
+      ]
+    },
+    "kie": {
+      "name": "Kiel",
+      "type": "coast",
+      "supply": true,
+      "home": "germany",
+      "army": [
+        "hol",
+        "ber",
+        "mun"
+      ],
+      "fleet": [
+        "nth",
+        "hol",
+        "ber"
+      ]
+    },
+    "ber": {
+      "name": "Berlin",
+      "type": "coast",
+      "supply": true,
+      "home": "germany",
+      "army": [
+        "kie",
+        "mun"
+      ],
+      "fleet": [
+        "kie"
+      ]
+    },
+    "mun": {
+      "name": "Munich",
+      "type": "land",
+      "army": [
+        "bur",
+        "kie",
+        "ber"
+      ]
+    }
+  },
+  "start": {
+    "units": [
+      {
+        "power": "britain",
+        "type": "fleet",
+        "at": "lon"
+      },
+      {
+        "power": "france",
+        "type": "army",
+        "at": "par"
+      },
+      {
+        "power": "france",
+        "type": "fleet",
+        "at": "bre"
+      },
+      {
+        "power": "germany",
+        "type": "army",
+        "at": "ber"
+      },
+      {
+        "power": "germany",
+        "type": "fleet",
+        "at": "kie"
+      }
+    ]
+  }
+}
