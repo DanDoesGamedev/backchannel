@@ -11,7 +11,7 @@
         "text": "Classic Europe"
       },
       {
-        "click": ".pass .primary"
+        "click": ".envelope .primary"
       },
       {
         "wait": 600

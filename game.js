@@ -4,6 +4,7 @@ import { advance, buildSites, newGame } from './src/engine/index.js';
 import { OrderEntry, describe } from './src/ui/entry.js';
 import { createMapView } from './src/ui/mapview.js';
 import { $, h, kidsOf } from './src/ui/dom.js';
+import { portrait } from './src/ui/portrait.js';
 import * as settings from './src/ui/settings.js';
 import * as sound from './src/ui/sound.js';
 
@@ -12,8 +13,14 @@ const MAPS = { test: { file: 'data/maps/test.json', label: 'Test map', blurb: '3
                classic: { file: 'data/maps/classic.json', label: 'Classic Europe', blurb: '7 powers, 75 territories, first to 18 centres. Takes a while.' } };
 
 const json = f => fetch(f).then(r => r.json());
-const [powers, tunables, gossip] = await Promise.all(['data/powers.json', 'data/tunables.json', 'data/territories.json'].map(json));
+const [powers, cast, tunables, gossip] = await Promise.all(['data/powers.json', 'data/commanders.json', 'data/tunables.json', 'data/territories.json'].map(json));
 const power = id => powers.find(p => p.id === id);
+const commander = id => cast.find(c => c.power === id); // null = the Permanent Secretary
+function bust(id, mood = 'neutral', cls = '') {
+  const e = h('div', { class: `bust ${cls}` });
+  e.innerHTML = portrait(commander(id), mood, power(id)?.colour); // our own markup, no player text
+  return e;
+}
 const maps = {};
 const loadMap = async id => maps[id] ??= await json(MAPS[id].file);
 
@@ -134,13 +141,15 @@ function pass(who) {
   setPanel(statusBar(),
     h('div', { class: 'envelope', style: `--c:${p.colour}` },
       h('p', { class: 'small' }, 'Sealed dispatch. Pass the device to'),
-      h('h2', {}, p.name), h('p', { class: 'small' }, `For the eyes of ${p.leader_title.replace('The', 'the')} only`),
-      h('button', { class: 'primary', onclick: () => { save.screen = 'play'; persist(); ui = {}; sound.play('paper'); render(); view.fit(myPlaces(who)); } }, `Break the seal: I am ${p.name}`),
+      h('h2', {}, p.name), bust(who), h('p', { class: 'small' }, commander(who).name),
+      h('button', { class: 'primary', onclick: () => { save.screen = 'play'; persist(); ui = {}; sound.play('paper'); render(); view.fit(myPlaces(who)); } }, `Break the seal`),
       h('p', { class: 'small' }, `${save.queue.length} of ${pendingFor(save.state).length} still to act this phase.`)),
     centreCounts());
 }
 
 const myPlaces = who => [...save.state.units, ...save.state.dislodged].filter(u => u.power === who).map(u => u.at);
+
+const whoBar = (who, note, mood) => h('div', { class: 'who', style: `--c:${power(who).colour}` }, bust(who, mood, 'mini'), h('div', {}, h('b', {}, power(who).name), h('span', {}, note)));
 
 // ---------- orders ----------
 function tapProvince(id) {
@@ -159,7 +168,7 @@ function placeCard(id) {
 }
 
 function ordersScreen(who, keep = false) {
-  const s = save.state, p = power(who);
+  const s = save.state;
   if (!keep) entry = new OrderEntry(map, s.units, who);
   const hl = entry.highlights();
   const orders = entry.toOrders();
@@ -168,7 +177,7 @@ function ordersScreen(who, keep = false) {
   const sel = entry.selected && entry.unitAt(entry.selected);
   const again = f => () => { f(); sound.play('tap'); ordersScreen(who, true); };
   setPanel(statusBar(),
-    h('div', { class: 'who', style: `--c:${p.colour}` }, h('b', {}, p.name), h('span', {}, ` · ${mine.length} units`)),
+    whoBar(who, ` · ${mine.length} units`),
     h('p', { class: 'hint' }, entry.hint()),
     ui.place && placeCard(ui.place),
     entry.pendingCoast && h('div', { class: 'row' }, ...entry.pendingCoast.coasts.map(c => h('button', { onclick: again(() => { entry.chooseCoast(c); }) }, COASTS[c][0].toUpperCase() + COASTS[c].slice(1)))),
@@ -195,12 +204,12 @@ const mayseal = missing => {
 
 // ---------- retreats ----------
 function retreatScreen(who) {
-  const s = save.state, p = power(who);
+  const s = save.state;
   const mine = s.dislodged.filter(d => d.power === who);
   ui.retreat ??= {};
   drawBoard({ dislodged: mine, highlights: {}, orders: [] });
   setPanel(statusBar(),
-    h('div', { class: 'who', style: `--c:${p.colour}` }, h('b', {}, p.name), h('span', {}, ' · retreat or disband')),
+    whoBar(who, ' · retreat or disband', 'alarmed'),
     ...mine.map(d => h('div', { class: 'card' }, h('b', {}, unitName(d)), h('span', { class: 'small' }, ` driven out by the attack from ${nameOf(d.by)}`),
       h('div', { class: 'row' },
         ...d.options.map(o => h('button', { class: ui.retreat[d.at] === o ? 'on' : '', onclick: () => { ui.retreat[d.at] = o; retreatScreen(who); } }, `To ${withCoast(o)}`)),
@@ -213,7 +222,7 @@ function retreatScreen(who) {
 
 // ---------- builds ----------
 function buildScreen(who) {
-  const s = save.state, p = power(who), delta = s.adjust[who];
+  const s = save.state, delta = s.adjust[who];
   ui.build ??= { builds: {}, disbands: new Set() };
   const B = ui.build;
   drawBoard({ highlights: { targets: delta > 0 ? buildSites(map, s, who) : [] }, orders: [] });
@@ -236,7 +245,7 @@ function buildScreen(who) {
     body = [h('p', { class: 'hint' }, `You must disband ${need}. ${B.disbands.size} chosen. Any you skip are removed for you (furthest from home first).`),
       h('div', { class: 'row' }, ...mine.map(u => h('button', { class: B.disbands.has(u.at) ? 'on' : '', onclick: () => { if (B.disbands.has(u.at)) B.disbands.delete(u.at); else if (B.disbands.size < need) B.disbands.add(u.at); buildScreen(who); } }, unitName(u))))];
   }
-  setPanel(statusBar(), h('div', { class: 'who', style: `--c:${p.colour}` }, h('b', {}, p.name), h('span', {}, delta > 0 ? ' · builds' : ' · disbands')), ...body,
+  setPanel(statusBar(), whoBar(who, delta > 0 ? ' · builds' : ' · disbands', delta > 0 ? 'smug' : 'alarmed'), ...body,
     h('button', { class: 'primary', onclick: done }, delta > 0 ? 'Seal the builds' : 'Seal the disbands'));
 }
 
@@ -300,7 +309,7 @@ function results(fresh) {
 function over() {
   const s = save.state, p = power(s.winner);
   view.draw({ units: s.units, centres: s.centres, highlights: {} });
-  setPanel(h('div', { class: 'envelope', style: `--c:${p.colour}` }, h('p', { class: 'small' }, `${s.season === 'spring' ? 'Spring' : 'Autumn'} ${s.year}`), h('h2', {}, `${p.name} wins`), centreCounts(),
+  setPanel(h('div', { class: 'envelope', style: `--c:${p.colour}` }, h('p', { class: 'small' }, `${s.season === 'spring' ? 'Spring' : 'Autumn'} ${s.year}`), h('h2', {}, `${p.name} wins`), bust(p.id, 'smug'), h('p', { class: 'small' }, commander(p.id).name), centreCounts(),
     h('button', { class: 'primary', onclick: () => { clearSave(); menu(); } }, 'New game')));
 }
 

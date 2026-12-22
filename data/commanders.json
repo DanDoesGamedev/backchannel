@@ -1,114 +1,245 @@
 [
   {
-    "id": "permanent-secretary", "power": null, "name": "The Permanent Secretary", "title": "Tutorial host",
+    "id": "permanent-secretary",
+    "power": null,
+    "name": "The Permanent Secretary",
+    "title": "Tutorial host",
     "idea": "Yes Minister civil service: governments come and go, the filing remains.",
     "look": "Pinstripes, wing collar, half-moon spectacles, a folder he will not let you open.",
     "voice": "Exquisitely polite. Never says no; says 'courageous'. Long sentence, short blade.",
-    "palette": { "coat": "#2f3138", "trim": "#8d8f98", "skin": "#e8c4a2", "hair": "#b9b5ab" },
+    "palette": {
+      "coat": "#2f3138",
+      "trim": "#8d8f98",
+      "skin": "#e8c4a2",
+      "hair": "#b9b5ab"
+    },
     "sample_lines": [
       "A courageous order, Minister. I shall have it framed.",
       "I would never say you were wrong. I would say it in writing.",
       "The rules are quite simple. I have summarised them in nine volumes.",
       "You may of course do that. One may do anything once.",
       "Splendid. Almost what I advised."
-    ]
+    ],
+    "portrait": {
+      "hat": "parting",
+      "hair": "none",
+      "coat": "suit",
+      "front": [
+        "spectacles"
+      ],
+      "brows": "#7d7a72"
+    }
   },
   {
-    "id": "apologising-admiral", "power": "britain", "name": "The Apologising Admiral", "title": "First Sea Lord, regrettably",
+    "id": "apologising-admiral",
+    "power": "britain",
+    "name": "The Apologising Admiral",
+    "title": "First Sea Lord, regrettably",
     "idea": "Understatement and self-deprecation: disaster is a slight spot of bother.",
     "look": "Bicorne, white side-whiskers, gold epaulettes, a teacup at all times.",
     "voice": "Apologises before, during and after. The worse things are, the smaller the words.",
-    "palette": { "coat": "#26324f", "trim": "#d3ab4a", "skin": "#efc9ac", "hair": "#efeade" },
+    "palette": {
+      "coat": "#26324f",
+      "trim": "#d3ab4a",
+      "skin": "#efc9ac",
+      "hair": "#efeade"
+    },
     "sample_lines": [
       "Terribly sorry. We appear to have invaded you.",
       "The fleet is a touch damp, on the inside.",
       "Slight spot of bother. Most of the ships are fine. One of them, anyway.",
       "I don't wish to make a fuss, but we are on fire.",
       "After you. No, I insist. The mines are just there."
-    ]
+    ],
+    "portrait": {
+      "hat": "bicorne",
+      "hair": "whiskers",
+      "coat": "uniform",
+      "front": [
+        "teacup"
+      ]
+    }
   },
   {
-    "id": "colonel-verspaetung", "power": "germany", "name": "Colonel Verspätung", "title": "Railway Section, Platform Four",
+    "id": "colonel-verspaetung",
+    "power": "germany",
+    "name": "Colonel Verspätung",
+    "title": "Railway Section, Platform Four",
     "idea": "Late trains and forms in triplicate: a perfect plan, delayed.",
     "look": "Spiked helmet, monocle, upturned moustache, pocket watch, rubber stamp.",
     "voice": "Clipped and exact. Dignity in the middle of chaos. Everything has a form number.",
-    "palette": { "coat": "#6c7466", "trim": "#a63a32", "skin": "#edc6a5", "hair": "#8a6a3f" },
+    "palette": {
+      "coat": "#6c7466",
+      "trim": "#a63a32",
+      "skin": "#edc6a5",
+      "hair": "#8a6a3f"
+    },
     "sample_lines": [
       "The offensive departs at 06:14. Today it departs at 11:50.",
       "Your surrender is valid only with Form 27b. In triplicate.",
       "We apologise for the delay to this war.",
       "The plan was perfect. It is reality that is not to specification.",
       "Please stand clear of the closing front."
-    ]
+    ],
+    "portrait": {
+      "hat": "spiked",
+      "hair": "kaiser",
+      "coat": "uniform",
+      "front": [
+        "monocle"
+      ]
+    }
   },
   {
-    "id": "general-grognon", "power": "france", "name": "Général Grognon", "title": "Commander-in-Complaint",
+    "id": "general-grognon",
+    "power": "france",
+    "name": "Général Grognon",
+    "title": "Commander-in-Complaint",
     "idea": "Complaining as national sport: grumbles even about victories.",
     "look": "Kepi, drooping moustache, permanent shrug, a scarf because of the draught.",
     "voice": "Weary, theatrical, never satisfied. Victory was badly organised. Lunch was worse.",
-    "palette": { "coat": "#33507f", "trim": "#b83a34", "skin": "#eac0a0", "hair": "#4a3627" },
+    "palette": {
+      "coat": "#33507f",
+      "trim": "#b83a34",
+      "skin": "#eac0a0",
+      "hair": "#4a3627"
+    },
     "sample_lines": [
       "We won. The weather was terrible and nobody thanked me.",
       "I am not complaining. I am describing, loudly.",
       "Naturally you attack at lunch.",
       "The army is on strike. Against me, this time.",
       "It is a triumph, if one has no standards."
-    ]
+    ],
+    "portrait": {
+      "hat": "kepi",
+      "hair": "droop",
+      "coat": "uniform",
+      "front": [
+        "scarf"
+      ]
+    }
   },
   {
-    "id": "il-commendatore", "power": "italy", "name": "Il Commendatore", "title": "Minister of War until Thursday",
+    "id": "il-commendatore",
+    "power": "italy",
+    "name": "Il Commendatore",
+    "title": "Minister of War until Thursday",
     "idea": "The art of getting by: never the official plan, and a new cabinet every season.",
     "look": "Plumed hat, immaculate waxed moustache, sash, far too many medals.",
     "voice": "Warm, grand, conspiratorial. There is always a cousin who can arrange it.",
-    "palette": { "coat": "#3f5a47", "trim": "#d3ab4a", "skin": "#dfae86", "hair": "#2b2019" },
+    "palette": {
+      "coat": "#3f5a47",
+      "trim": "#d3ab4a",
+      "skin": "#dfae86",
+      "hair": "#2b2019"
+    },
     "sample_lines": [
       "The plan? No, no. The plan is for the newspapers.",
       "I speak for the government. Which one, we shall see.",
       "My cousin knows a man with a fleet.",
       "We did not change sides. The sides were badly arranged.",
       "A small improvisation. Eleven thousand men."
-    ]
+    ],
+    "portrait": {
+      "hat": "plumed",
+      "hair": "waxed",
+      "coat": "uniform",
+      "front": [
+        "medals"
+      ]
+    }
   },
   {
-    "id": "duel-monarchs", "power": "austria-hungary", "name": "The Duel Monarchs", "title": "One throne, two opinions",
+    "id": "duel-monarchs",
+    "power": "austria-hungary",
+    "name": "The Duel Monarchs",
+    "title": "One throne, two opinions",
     "idea": "Charming Viennese grumbler plus gloomy co-monarch; every order is filed twice.",
     "look": "Shako split down the middle, half smile and half sigh, mutton-chop whiskers.",
     "voice": "Double act in one breath. The first half charms; the second half sighs and objects.",
-    "palette": { "coat": "#e6e0d0", "trim": "#a63a32", "skin": "#ecc6a8", "hair": "#8d7d6c" },
+    "palette": {
+      "coat": "#e6e0d0",
+      "trim": "#a63a32",
+      "skin": "#ecc6a8",
+      "hair": "#8d7d6c"
+    },
     "sample_lines": [
       "We are delighted. We are also appalled. Both are official.",
       "The order was signed twice, so it is now a disagreement.",
       "How charming of you to attack. (We knew it would end like this.)",
       "One of us said yes. The other is still translating it.",
       "The situation is hopeless, but it is not serious."
-    ]
+    ],
+    "portrait": {
+      "hat": "shako",
+      "hair": "split",
+      "coat": "uniform",
+      "front": [
+        "orders"
+      ],
+      "two_faced": true,
+      "brows": "#4b443f"
+    }
   },
   {
-    "id": "fatalist-marshal", "power": "russia", "name": "The Fatalist Marshal", "title": "Keeper of the Long Winter",
+    "id": "fatalist-marshal",
+    "power": "russia",
+    "name": "The Fatalist Marshal",
+    "title": "Keeper of the Long Winter",
     "idea": "Avos: hope it works out. It turned out as usual. Blame the roads.",
     "look": "Fur hat, enormous beard, greatcoat, snow on the shoulders indoors.",
     "voice": "Slow, warm, doomed. Expects the worst and is quietly pleased to be right.",
-    "palette": { "coat": "#5a4a5f", "trim": "#c9b48a", "skin": "#e9bfa3", "hair": "#6b4a33" },
+    "palette": {
+      "coat": "#5a4a5f",
+      "trim": "#c9b48a",
+      "skin": "#e9bfa3",
+      "hair": "#6b4a33"
+    },
     "sample_lines": [
       "We hoped for the best. It turned out as usual.",
       "The army is on its way. The road is not.",
       "Maybe it will work. Maybe is a kind of plan.",
       "You have taken a province. Now you must live in it.",
       "It could be worse. Wait."
-    ]
+    ],
+    "portrait": {
+      "hat": "fur",
+      "hair": "beard",
+      "coat": "greatcoat",
+      "front": [
+        "snow"
+      ]
+    }
   },
   {
-    "id": "backwards-hodja", "power": "turkey", "name": "The Backwards Hodja", "title": "Harbourmaster of Parables",
+    "id": "backwards-hodja",
+    "power": "turkey",
+    "name": "The Backwards Hodja",
+    "title": "Harbourmaster of Parables",
     "idea": "Nasreddin Hodja: rides the donkey backwards, answers with parables, mocks finely.",
     "look": "Great wound turban, white beard, bright eyes, a donkey facing the other way.",
     "voice": "Gentle, sly, always a story. The moral arrives after the cavalry.",
-    "palette": { "coat": "#8a4f2a", "trim": "#e3c27a", "skin": "#d9a87e", "hair": "#f1ece0" },
+    "palette": {
+      "coat": "#8a4f2a",
+      "trim": "#e3c27a",
+      "skin": "#d9a87e",
+      "hair": "#f1ece0"
+    },
     "sample_lines": [
       "I am not retreating. My donkey and I disagree about which way is forward.",
       "A man lost his key in the dark and looked for it under the lamp. You looked in Bulgaria.",
       "You are right. He is right too. And whoever says we cannot both be right is right.",
       "The harbour is open to all. The exit is by appointment.",
       "First drink the tea. Then we discuss what I have already taken."
-    ]
+    ],
+    "portrait": {
+      "hat": "turban",
+      "hair": "sage",
+      "coat": "robe",
+      "behind": [
+        "donkey"
+      ]
+    }
   }
 ]
