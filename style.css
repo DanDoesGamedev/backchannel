@@ -109,6 +109,11 @@ details { margin-top:18px; } summary { cursor:pointer; min-height:44px; padding:
 .ddgd-quit { border-radius:0 !important; font-family:var(--serif) !important; font-size:1em !important; }
 .foot { text-align:center; margin-top:18px; }
 
+.seat { display:grid; grid-template-columns:56px 1fr auto; align-items:center; gap:12px; padding:6px 0 6px 10px; border-left:8px solid var(--c); border-bottom:1px solid #8c724866; margin:4px 0; } .seat label b { display:block; line-height:1.2; }
+select, input, textarea { font:inherit; color:var(--ink); background:var(--paper-3); border:1px solid var(--ink-2); border-radius:0; min-height:44px; padding:8px 10px; max-width:100%; }
+.busts { justify-content:center; }
+@media (max-width:480px) { .seat { grid-template-columns:44px minmax(0,1fr) 142px; gap:8px; padding-left:6px; } .seat label { font-size:.92em; } .seat .bust { width:44px; } .seat select { padding:6px 2px; font-size:.88em; } }
+
 /* the sealed dispatch handed from player to player */
 .envelope { position:relative; margin:12px 0; padding:74px 18px 20px; text-align:center; background:var(--paper-3); border:1px solid var(--rule); box-shadow:0 3px 8px #0004; overflow:hidden; }
 .envelope::before { content:""; position:absolute; inset:0 0 auto; height:58px; background:var(--paper-2); clip-path:polygon(0 0, 100% 0, 50% 100%); }

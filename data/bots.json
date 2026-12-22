@@ -1,0 +1,6 @@
+{
+  "easy": {"label": "Easy", "blurb": "Acts on whims. Rarely backs itself up.", "slip": 0.55, "support": 0.15, "plans": 1, "guesses": 0, "wild": 0.4},
+  "normal": {"label": "Normal", "blurb": "Grabs centres and backs its attacks.", "slip": 0.18, "support": 1, "plans": 1, "guesses": 0},
+  "hard": {"label": "Hard", "blurb": "Tries many plans against what you might do.", "slip": 0.18, "support": 1, "plans": 14, "guesses": 5},
+  "weights": {"spread": [160, 60, 25, 10, 4, 2], "strength": 60, "rivals": 10, "attack": 2, "defend": 0.3, "unclaimed": 6, "gang": 2}
+}

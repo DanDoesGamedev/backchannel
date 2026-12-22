@@ -1,6 +1,8 @@
 // Backchannel: local hotseat build. Orders for each power are entered in turn on one device,
 // hidden between turns, then the rules engine (src/engine) resolves the season.
-import { advance, buildSites, events, exchanges, newGame, noteFriends } from './src/engine/index.js';
+import { advance, buildSites, events, exchanges, newGame, noteFriends, powersOf } from './src/engine/index.js';
+import { rng } from './src/engine/rng.js';
+import { botOrders, LEVELS } from './src/bots/bot.js';
 import { OrderEntry, describe } from './src/ui/entry.js';
 import { createMapView } from './src/ui/mapview.js';
 import { $, h, kidsOf } from './src/ui/dom.js';
@@ -10,11 +12,14 @@ import * as settings from './src/ui/settings.js';
 import * as sound from './src/ui/sound.js';
 
 const SAVE = 'backchannel.save.v1';
-const MAPS = { test: { file: 'data/maps/test.json', label: 'Test map', blurb: '3 powers, 14 territories, first to 4 centres. A game in minutes.' },
-               classic: { file: 'data/maps/classic.json', label: 'Classic Europe', blurb: '7 powers, 75 territories, first to 18 centres. Takes a while.' } };
+const MAPS = {
+  blacksea: { file: 'data/maps/blacksea.json', label: 'The Black Sea Question', blurb: '3 powers, 15 provinces, first to 5 centres. Over before the tea is cold.' },
+  classic: { file: 'data/maps/classic.json', label: 'Classic Europe', blurb: '7 powers, 75 provinces, first to 18 centres. Bring a cushion.' },
+  test: { file: 'data/maps/test.json', label: 'The training map', hidden: true }, // the tutorial, and saves from 1.0
+};
 
 const json = f => fetch(f).then(r => r.json());
-const [lines, powers, cast, tunables, gossip] = await Promise.all(['data/lines.json', 'data/powers.json', 'data/commanders.json', 'data/tunables.json', 'data/territories.json'].map(json));
+const [bots, lines, powers, cast, tunables, gossip] = await Promise.all(['data/bots.json', 'data/lines.json', 'data/powers.json', 'data/commanders.json', 'data/tunables.json', 'data/territories.json'].map(json));
 const power = id => powers.find(p => p.id === id);
 const commander = id => cast.find(c => c.power === id); // null = the Permanent Secretary
 function bust(id, mood = 'neutral', cls = '') {
@@ -55,7 +60,13 @@ function pendingFor(state) {
   if (state.phase === 'builds') return Object.keys(state.adjust);
   return [];
 }
-const phaseTitle = s => s.winner ? 'Game over' : `${s.season === 'spring' ? 'Spring' : 'Autumn'} ${s.year}: ${{ orders: 'orders', retreats: 'retreats', builds: 'builds and disbands' }[s.phase]}`;
+const isHuman = p => (save.seats?.[p] ?? 'human') === 'human';
+const humansPending = state => pendingFor(state).filter(isHuman);
+const humans = () => mapPowers(map).filter(isHuman);
+const mapPowers = m => powers.map(p => p.id).filter(id => m.start.units.some(u => u.power === id) || Object.values(m.territories).some(t => t.home === id));
+const solo = () => humans().length === 1;
+const isOver = s => !!(s.winner || s.draw);
+const phaseTitle = s => isOver(s) ? 'Game over' : `${s.season === 'spring' ? 'Spring' : 'Autumn'} ${s.year}: ${{ orders: 'orders', retreats: 'retreats', builds: 'builds and disbands' }[s.phase]}`;
 
 // ---------- boot ----------
 async function openMap(id) {
@@ -68,11 +79,20 @@ async function openMap(id) {
       h('button', { onclick: () => view.reset(), 'aria-label': 'Reset view' }, '⤢')));
 }
 
-async function begin(id) {
+async function begin(id, seats, lastYear) {
   await openMap(id);
-  const state = newGame(map);
-  save = { mapId: id, state, queue: pendingFor(state), collected: {}, screen: 'pass', results: null };
+  const state = { ...newGame(map), ...(lastYear ? { last_year: lastYear } : {}) };
+  save = { mapId: id, seats, seed: Math.floor(Math.random() * 1e9), state, collected: {}, results: null };
+  nextTurn();
+}
+
+// Queue up the people who must act now, and skip the handover when only one person is playing.
+function nextTurn() {
+  save.queue = humansPending(save.state); save.results = null;
+  if (!save.queue.length) return resolveSeason();
+  save.screen = solo() ? 'play' : 'pass'; ui = {}; entry = null;
   persist(); render();
+  if (save.screen === 'play') view.fit(myPlaces(save.queue[0]));
 }
 
 async function resume() {
@@ -98,9 +118,9 @@ function menu() {
     h('p', { class: 'lede' }, 'Armies seen moving. Ministries describe this as “a coincidence”. All orders to be opened at once.'),
     old && h('button', { class: 'primary', onclick: resume }, `Resume: ${MAPS[old.mapId].label}, ${phaseTitle(old.state)}`),
     h('h2', {}, 'Begin a war'),
-    Object.entries(MAPS).map(([id, m]) => h('button', { class: 'choice', onclick: () => { if (!old || confirm('Replace the saved game?')) begin(id); } }, h('b', {}, m.label), h('span', {}, m.blurb))),
+    Object.entries(MAPS).filter(([, m]) => !m.hidden).map(([id, m]) => h('button', { class: 'choice', onclick: () => setup(id) }, h('b', {}, m.label), h('span', {}, m.blurb))),
     h('details', {}, h('summary', {}, 'How to play'), h('ul', {},
-      h('li', {}, 'One device, passed from hand to hand. Each season every power secretly orders each unit to hold, move, support or convoy.'),
+      h('li', {}, 'Play alone against computer ministries, or pass one device from hand to hand. Each season every power secretly orders each unit to hold, move, support or convoy.'),
       h('li', {}, 'All orders are opened together. A move succeeds only if it is stronger than what it meets. Each support adds 1.'),
       h('li', {}, 'Attacking a supporting unit cuts its support. Equal strength is a bounce: nobody moves.'),
       h('li', {}, 'After autumn, supply centres (brass stars) pass to whoever stands on them. More centres than units earns builds. Fewer forces disbands.'),
@@ -110,12 +130,45 @@ function menu() {
   boardHost.replaceChildren();
 }
 
+// Who sits where, and for how long.
+async function setup(id) {
+  const m = await loadMap(id), ids = mapPowers(m), saved = loadSave();
+  const seats = Object.fromEntries(ids.map((p, i) => [p, i ? 'normal' : 'human']));
+  let short = true;
+  const choices = [['human', 'A person'], ...LEVELS.map(l => [l, `Computer: ${bots[l].label.toLowerCase()}`])];
+  const draw = () => {
+    const people = ids.filter(p => seats[p] === 'human').length;
+    setPanel(h('div', { class: 'setup' },
+      h('div', { class: 'status' }, h('b', {}, MAPS[id].label), h('span', { class: 'small' }, `First to ${m.win_centres}`)),
+      h('h2', {}, 'Who speaks for whom?'),
+      h('div', { class: 'row' },
+        h('button', { class: people === 1 ? 'on' : '', onclick: () => { const me = ids.find(p => seats[p] === 'human') ?? ids[0]; ids.forEach(p => { if (p !== me && seats[p] === 'human') seats[p] = 'normal'; }); seats[me] = 'human'; draw(); } }, 'Just me'),
+        h('button', { class: people === ids.length ? 'on' : '', onclick: () => { ids.forEach(p => { seats[p] = 'human'; }); draw(); } }, 'All people, one device')),
+      ids.map(p => h('div', { class: 'seat', style: `--c:${power(p).colour}` }, bust(p, 'neutral', 'mini'),
+        h('label', { for: `seat-${p}` }, h('b', {}, power(p).name), m.seats?.[p] && h('span', { class: 'small' }, m.seats[p])),
+        h('select', { id: `seat-${p}`, onchange: e => {
+          const was = ids.find(q => q !== p && seats[q] === 'human'), alone = people === 1;
+          seats[p] = e.target.value;
+          if (alone && seats[p] === 'human') seats[was] = 'normal'; // playing alone: taking a chair leaves the old one
+          draw();
+        } }, choices.map(([v, l]) => h('option', { value: v, selected: seats[p] === v }, l))))),
+      people === 1 && h('p', { class: 'small' }, 'Playing alone: choose “A person” on another power to switch to it.'),
+      h('h2', {}, 'How long?'),
+      h('div', { class: 'row' },
+        h('button', { class: short ? 'on' : '', onclick: () => { short = true; draw(); } }, `Until ${tunables.game.short_last_year}: most centres wins`),
+        h('button', { class: short ? '' : 'on', onclick: () => { short = false; draw(); } }, 'To the bitter end')),
+      h('button', { class: 'primary', disabled: !people, onclick: () => { if (!saved || confirm('Replace the saved game?')) begin(id, seats, short ? tunables.game.short_last_year : null); } }, people ? 'Declare war' : 'Someone has to play'),
+      h('button', { class: 'ghost', onclick: menu }, 'Back')));
+  };
+  draw(); scrollTo(0, 0);
+}
+
 function render(fresh = false) {
   closeDialogue();
   app.classList.remove('menu');
   const s = save.state;
   if (save.screen === 'results') return results(fresh);
-  if (s.winner) return over();
+  if (isOver(s)) return over();
   const who = save.queue[0];
   if (save.screen === 'pass') return pass(who);
   if (s.phase === 'orders') return ordersScreen(who);
@@ -123,7 +176,7 @@ function render(fresh = false) {
   return buildScreen(who);
 }
 
-const statusBar = () => h('div', { class: 'status' }, h('b', {}, phaseTitle(save.state)), h('span', { class: 'small' }, `First to ${map.win_centres}`));
+const statusBar = () => h('div', { class: 'status' }, h('b', {}, phaseTitle(save.state)), h('span', { class: 'small' }, `First to ${map.win_centres}${save.state.last_year ? `, or ${save.state.last_year}` : ''}`));
 const centreCounts = () => {
   const n = {}; for (const p of Object.values(save.state.centres)) n[p] = (n[p] ?? 0) + 1;
   return h('div', { class: 'counts' }, ...powers.filter(p => n[p.id] || save.state.units.some(u => u.power === p.id)).map(p =>
@@ -145,8 +198,14 @@ function pass(who) {
       h('p', { class: 'small' }, 'Sealed dispatch. Pass the device to'),
       h('h2', {}, p.name), bust(who), h('p', { class: 'small' }, commander(who).name),
       h('button', { class: 'primary', onclick: () => { save.screen = 'play'; persist(); ui = {}; sound.play('paper'); render(); view.fit(myPlaces(who)); } }, `Break the seal`),
-      h('p', { class: 'small' }, `${save.queue.length} of ${pendingFor(save.state).length} still to act this phase.`)),
-    centreCounts());
+      h('p', { class: 'small' }, `${save.queue.length} of ${humansPending(save.state).length} still to act this phase.`)),
+    centreCounts(),
+    h('button', { class: 'ghost', onclick: agreeDraw }, 'Everyone agrees a draw'));
+}
+
+function agreeDraw() {
+  if (!confirm('End the war as a draw between everyone still standing?')) return;
+  save.state = { ...save.state, phase: 'over', draw: powersOf(save.state) }; persist(); render();
 }
 
 const myPlaces = who => [...save.state.units, ...save.state.dislodged].filter(u => u.power === who).map(u => u.at);
@@ -259,42 +318,50 @@ function submit(who, orders) {
   resolveSeason();
 }
 
+// Open every order at once. Phases with only computers to act are played straight through.
 function resolveSeason() {
-  const prev = save.state, all = Object.values(save.collected).flat();
-  const next = advance(map, prev, all);
-  save.turn = (save.turn ?? 0) + (prev.phase === 'orders' ? 1 : 0);
-  const talk = exchanges(events(prev, next, { friends: save.friends, turn: save.turn, window: tunables.banter.friend_seasons }), lines, { max: tunables.banter.max_exchanges });
-  if (next.report && prev.phase === 'orders') save.friends = noteFriends(save.friends, prev, next.report, save.turn);
-  const log = [];
+  const log = [], talk = [], first = save.state;
+  let report = null;
+  do {
+    const prev = save.state, rand = rng(`${save.seed}-${prev.year}-${prev.season}-${prev.phase}`);
+    const theirs = pendingFor(prev).filter(p => !isHuman(p)).flatMap(p => botOrders(map, prev, p, save.seats[p], bots, rand));
+    const next = advance(map, prev, [...Object.values(save.collected).flat(), ...theirs]);
+    if (prev.phase === 'orders') { save.turn = (save.turn ?? 0) + 1; report = next.report; }
+    talk.push(...events(prev, next, { friends: save.friends, turn: save.turn, window: tunables.banter.friend_seasons }));
+    if (prev.phase === 'orders') save.friends = noteFriends(save.friends, prev, report, save.turn);
+    log.push(...dispatches(prev, next));
+    const { report: _, lost, ...clean } = next;
+    save.state = clean; save.collected = {};
+  } while (!isOver(save.state) && save.state.phase !== 'orders' && !humansPending(save.state).length);
+  save.results = { report, lines: log, was: first }; save.screen = 'results';
+  sound.play(save.state.winner ? 'win' : report?.dislodged.length ? 'cannon' : report?.moves.some(m => !m.success) ? 'bounce' : 'telegraph', .25);
+  persist(); render(true);
+  if (settings.get('banter') === 'on') gossipRound(exchanges(talk, lines, { max: tunables.banter.max_exchanges }));
+}
+
+// One line per thing that happened.
+function dispatches(prev, next) {
+  const log = [], say = (ok, text) => log.push({ ok, text }), unitAt = id => prev.units.find(u => u.at === id);
   if (prev.phase === 'orders') {
     const r = next.report;
-    const unitAt = id => prev.units.find(u => u.at === id);
-    for (const m of r.moves) log.push({ ok: m.success, text: `${unitName(unitAt(m.from))} → ${nameOf(m.to)}: ${m.success ? 'arrives' : 'bounced'}` });
-    for (const o of r.orders) if (o.type === 'support' && !o.success) log.push({ ok: false, text: `${unitName(unitAt(o.unit))}: support cut` });
-    for (const d of r.dislodged) log.push({ ok: false, text: `${power(d.power).name}: ${unitName(d)} driven out by the attack from ${nameOf(d.by)}` });
-    for (const d of next.lost ?? []) log.push({ ok: false, text: `${power(d.power).name}: ${unitName(d)} had nowhere to go and is disbanded` });
-    if (r.standoffs.length) log.push({ ok: null, text: `Standoff in ${r.standoffs.map(nameOf).join(', ')}` });
-    save.results = { report: r, lines: log, was: prev };
+    for (const m of r.moves) say(m.success, `${unitName(unitAt(m.from))} → ${nameOf(m.to)}: ${m.success ? 'arrives' : 'bounced'}`);
+    for (const o of r.orders) if (o.type === 'support' && !o.success) say(false, `${unitName(unitAt(o.unit))}: support cut`);
+    for (const d of r.dislodged) say(false, `${power(d.power).name}: ${unitName(d)} driven out by the attack from ${nameOf(d.by)}`);
+    for (const d of next.lost ?? []) say(false, `${power(d.power).name}: ${unitName(d)} had nowhere to go and is disbanded`);
+    if (r.standoffs.length) say(null, `Standoff in ${r.standoffs.map(nameOf).join(', ')}`);
   } else if (prev.phase === 'retreats') {
     for (const d of prev.dislodged) {
-      const u = next.units.find(x => x.power === d.power && d.options.some(o => o.split('/')[0] === x.at) && !prev.units.some(y => y.at === x.at));
-      log.push({ ok: !!u, text: `${power(d.power).name}: ${unitName(d)} ${u ? `falls back to ${nameOf(u.at)}` : 'is disbanded'}` });
+      const u = next.units.find(x => x.power === d.power && d.options.some(o => o.split('/')[0] === x.at) && !unitAt(x.at));
+      say(!!u, `${power(d.power).name}: ${unitName(d)} ${u ? `falls back to ${nameOf(u.at)}` : 'is disbanded'}`);
     }
-    save.results = { lines: log, was: prev };
   } else {
-    for (const u of next.units) if (!prev.units.some(x => x.at === u.at)) log.push({ ok: true, text: `${power(u.power).name} raises ${unitName(u)}` });
-    for (const u of prev.units) if (!next.units.some(x => x.at === u.at)) log.push({ ok: false, text: `${power(u.power).name} disbands ${unitName(u)}` });
-    save.results = { lines: log, was: prev };
+    for (const u of next.units) if (!unitAt(u.at)) say(true, `${power(u.power).name} raises ${unitName(u)}`);
+    for (const u of prev.units) if (!next.units.some(x => x.at === u.at)) say(false, `${power(u.power).name} disbands ${unitName(u)}`);
   }
-  for (const [id, p] of Object.entries(next.centres)) if (prev.centres[id] !== p) log.push({ ok: true, text: `${power(p).name} takes the centre at ${nameOf(id)}` });
-  if (next.phase === 'over' || next.winner) log.push({ ok: true, text: `${power(next.winner).name} holds ${map.win_centres} centres and wins.` });
-  const { report, lost, ...clean } = next;
-  save.state = clean;
-  save.collected = {}; save.screen = 'results';
-  const r = save.results.report;
-  sound.play(next.winner ? 'win' : r?.dislodged.length ? 'cannon' : r?.moves.some(m => !m.success) ? 'bounce' : 'telegraph', .25);
-  persist(); render(true);
-  if (settings.get('banter') === 'on') gossipRound(talk);
+  for (const [id, p] of Object.entries(next.centres)) if (prev.centres[id] !== p) say(true, `${power(p).name} takes the centre at ${nameOf(id)}`);
+  if (next.winner) say(true, `${power(next.winner).name} wins the war.`);
+  if (next.draw) say(null, 'The war ends level.');
+  return log;
 }
 
 // Commanders discuss the season: the speaker on the left, the reply on the right, the province ringed on the map.
@@ -320,17 +387,21 @@ function results(fresh) {
   setPanel(statusBar(), h('h2', {}, `Dispatches from ${r.was.season} ${r.was.year}`),
     h('ul', { class: 'log' }, ...(r.lines.length ? r.lines : [{ text: 'Nobody moved. Every ministry claims this was the plan.' }]).map(l => h('li', { class: l.ok === true ? 'ok' : l.ok === false ? 'bad' : '' }, l.text))),
     centreCounts(),
-    h('button', { class: 'primary', onclick: () => {
-      save.results = null;
-      if (s.winner) { save.screen = 'over'; persist(); return over(); }
-      save.queue = pendingFor(s); save.screen = 'pass'; persist(); render();
-    } }, s.winner ? 'See result' : `Next: ${phaseTitle(s)}`));
+    !isOver(s) && !humansPending(s).length && s.phase === 'orders' && h('p', { class: 'hint' }, 'Your ministry has closed. You may watch the others from the gallery.'),
+    h('button', { class: 'primary', onclick: () => { if (!isOver(s)) return nextTurn(); save.screen = 'over'; persist(); over(); } }, isOver(s) ? 'See result' : `Next: ${phaseTitle(s)}`));
 }
 
 function over() {
-  const s = save.state, p = power(s.winner);
+  closeDialogue();
+  const s = save.state, p = s.winner && power(s.winner), sat = s.draw?.map(power);
   view.draw({ units: s.units, centres: s.centres, highlights: {} });
-  setPanel(h('div', { class: 'envelope', style: `--c:${p.colour}` }, h('p', { class: 'small' }, `${s.season === 'spring' ? 'Spring' : 'Autumn'} ${s.year}`), h('h2', {}, `${p.name} wins`), bust(p.id, 'smug'), h('p', { class: 'small' }, commander(p.id).name), centreCounts(),
+  const outright = p && Object.values(s.centres).filter(x => x === p.id).length >= map.win_centres;
+  setPanel(h('div', { class: 'envelope', style: `--c:${(p ?? sat[0]).colour}` },
+    h('p', { class: 'small' }, `${s.season === 'spring' ? 'Spring' : 'Autumn'} ${s.year}`),
+    h('h2', {}, p ? `${p.name} wins` : 'A draw'),
+    p ? [bust(p.id, 'smug'), h('p', { class: 'small' }, commander(p.id).name), h('p', {}, outright ? 'Europe has been informed.' : 'Most centres when the money ran out.')]
+      : [h('div', { class: 'row busts' }, sat.map(x => bust(x.id, 'neutral', 'mini'))), h('p', {}, `Shared by ${sat.map(x => x.name).join(', ')}.`)],
+    centreCounts(),
     h('button', { class: 'primary', onclick: () => { clearSave(); menu(); } }, 'New game')));
 }
 
