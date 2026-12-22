@@ -22,3 +22,4 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-21 | Territory outlines are generated: each province is the Voronoi cell of a hand-placed `pos` point, clipped to `view`. Borders are schematic and adjacency comes from data, not from the drawn shapes | Satisfies "no traced board art" without hand-drawing 75 paths | |
 | 2026-12-21 | Hotseat saves to localStorage (`backchannel.save.v1`); each power's orders are held out of view until the season resolves | Issue #11 | |
 | 2026-12-21 | Mobile: board is 52dvh on top, panel below; pinch, drag, wheel and +/- buttons zoom. Checked at 390x844 (touch) and 1440x900. Desktop-only limitation: none known | Per repo rule | |
+| 2026-12-22 | Commander cast lives in `data/commanders.json` (look, voice, idea, palette, five sample lines); `powers.json` points to it with `commander`. Names follow the design table, with the locked power names | Issues #3, #17, #18 | |
