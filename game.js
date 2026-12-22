@@ -8,6 +8,7 @@ import { createMapView } from './src/ui/mapview.js';
 import { $, h, kidsOf } from './src/ui/dom.js';
 import { closeDialogue, dialogue } from './src/ui/dialogue.js';
 import { portrait } from './src/ui/portrait.js';
+import { firstUnmet, lessonState } from './src/ui/lessons.js';
 import * as settings from './src/ui/settings.js';
 import * as sound from './src/ui/sound.js';
 
@@ -19,7 +20,7 @@ const MAPS = {
 };
 
 const json = f => fetch(f).then(r => r.json());
-const [bots, lines, powers, cast, tunables, gossip] = await Promise.all(['data/bots.json', 'data/lines.json', 'data/powers.json', 'data/commanders.json', 'data/tunables.json', 'data/territories.json'].map(json));
+const [course, bots, lines, powers, cast, tunables, gossip] = await Promise.all(['data/tutorial.json', 'data/bots.json', 'data/lines.json', 'data/powers.json', 'data/commanders.json', 'data/tunables.json', 'data/territories.json'].map(json));
 const power = id => powers.find(p => p.id === id);
 const commander = id => cast.find(c => c.power === id); // null = the Permanent Secretary
 function bust(id, mood = 'neutral', cls = '') {
@@ -41,7 +42,7 @@ const setPanel = (...kids) => {
 let save = null, map = null, view = null, entry = null, ui = {}; // ui: transient screen state
 
 // ---------- persistence ----------
-const persist = () => localStorage.setItem(SAVE, JSON.stringify(save));
+const persist = () => save.lesson != null || localStorage.setItem(SAVE, JSON.stringify(save));
 const loadSave = () => { try { return JSON.parse(localStorage.getItem(SAVE)); } catch { return null; } };
 const clearSave = () => localStorage.removeItem(SAVE);
 
@@ -117,6 +118,7 @@ function menu() {
     h('p', { class: 'headline' }, 'Seven powers assure one another of their warmest regards'),
     h('p', { class: 'lede' }, 'Armies seen moving. Ministries describe this as “a coincidence”. All orders to be opened at once.'),
     old && h('button', { class: 'primary', onclick: resume }, `Resume: ${MAPS[old.mapId].label}, ${phaseTitle(old.state)}`),
+    h('button', { class: old || taught() ? 'choice' : 'primary', onclick: () => lesson(0) }, old || taught() ? [h('b', {}, 'See the Permanent Secretary'), h('span', {}, 'The rules again, in seven short lessons.')] : 'New here? See the Permanent Secretary'),
     h('h2', {}, 'Begin a war'),
     Object.entries(MAPS).filter(([, m]) => !m.hidden).map(([id, m]) => h('button', { class: 'choice', onclick: () => setup(id) }, h('b', {}, m.label), h('span', {}, m.blurb))),
     h('details', {}, h('summary', {}, 'How to play'), h('ul', {},
@@ -128,6 +130,52 @@ function menu() {
     h('details', {}, h('summary', {}, 'Settings'), settingsList()),
     h('div', { class: 'foot' }, h('a', { class: 'ddgd-quit', href: '/' }, 'Quit game')));
   boardHost.replaceChildren();
+}
+
+// ---------- tutorial ----------
+const TAUGHT = 'backchannel.tutorial.v1';
+const taught = () => !!localStorage.getItem(TAUGHT);
+
+async function lesson(i) {
+  const L = course.lessons[i];
+  if (!L) { localStorage.setItem(TAUGHT, 'done'); return graduate(); }
+  if (map?.id !== course.map || !view) await openMap(course.map);
+  save = { lesson: i, state: lessonState(map, course, L), queue: [course.power], collected: {}, results: null, screen: 'play' };
+  ui = {}; entry = null; render(); view.fit([...myPlaces(course.power), ...L.tasks.flatMap(t => t.order.to ?? [])]);
+}
+
+// The Permanent Secretary's card at the top of the panel.
+function counsel(text, mood = 'neutral') {
+  const L = course.lessons[save.lesson];
+  return h('div', { class: 'counsel' }, bust(null, mood, 'mini'), h('div', {},
+    h('p', { class: 'small' }, `Lesson ${save.lesson + 1} of ${course.lessons.length}: ${L.title}`), text.map(t => h('p', {}, t))));
+}
+const skipLesson = () => h('button', { class: 'ghost', onclick: () => lesson(save.lesson + 1) }, 'Skip this lesson');
+function advice(orders) {
+  if (save.lesson == null) return null;
+  const L = course.lessons[save.lesson], t = firstUnmet(L, orders);
+  const begun = orders.length || entry?.selected;
+  return counsel([!begun && L.intro, t ? t.text : 'Quite so. Now press the seal.'].filter(Boolean), t ? 'neutral' : 'smug');
+}
+// True when the lesson's orders are not all there yet; the Secretary then says so.
+function corrected(orders) {
+  if (save.lesson == null || !firstUnmet(course.lessons[save.lesson], orders)) return false;
+  const c = $('.counsel'); if (!c) return true;
+  c.replaceWith(counsel([course.lessons[save.lesson].nudge ?? 'Not quite what I had in mind, Minister.', firstUnmet(course.lessons[save.lesson], orders).text], 'alarmed'));
+  panel.scrollTop = 0; sound.play('bounce');
+  return true;
+}
+function lessonResults() {
+  const s = save.state, r = save.results, last = save.lesson === course.lessons.length - 1;
+  drawResults(false, true);
+  setPanel(statusBar(), counsel([course.lessons[save.lesson].after], 'smug'),
+    h('ul', { class: 'log' }, r.lines.map(l => h('li', { class: l.ok === true ? 'ok' : l.ok === false ? 'bad' : '' }, l.text))),
+    h('button', { class: 'primary', onclick: () => lesson(save.lesson + 1) }, last ? 'Finish' : `Next: ${course.lessons[save.lesson + 1].title.toLowerCase()}`),
+    h('button', { class: 'ghost', onclick: () => lesson(save.lesson) }, 'Do that again'));
+}
+function graduate() {
+  menu();
+  dialogue(app, [{ bust: () => bust(null, 'smug'), name: 'The Permanent Secretary', text: course.farewell, side: 'left' }], { lastLabel: 'Very good' }).then(() => { if (app.classList.contains('menu') && !save) setup('blacksea'); });
 }
 
 // Who sits where, and for how long.
@@ -176,7 +224,7 @@ function render(fresh = false) {
   return buildScreen(who);
 }
 
-const statusBar = () => h('div', { class: 'status' }, h('b', {}, phaseTitle(save.state)), h('span', { class: 'small' }, `First to ${map.win_centres}${save.state.last_year ? `, or ${save.state.last_year}` : ''}`));
+const statusBar = () => save.lesson != null ? h('div', { class: 'status' }, h('b', {}, 'Instruction'), h('button', { class: 'ghost', onclick: menu }, 'Leave')) : h('div', { class: 'status' }, h('b', {}, phaseTitle(save.state)), h('span', { class: 'small' }, `First to ${map.win_centres}${save.state.last_year ? `, or ${save.state.last_year}` : ''}`));
 const centreCounts = () => {
   const n = {}; for (const p of Object.values(save.state.centres)) n[p] = (n[p] ?? 0) + 1;
   return h('div', { class: 'counts' }, ...powers.filter(p => n[p.id] || save.state.units.some(u => u.power === p.id)).map(p =>
@@ -233,12 +281,14 @@ function ordersScreen(who, keep = false) {
   if (!keep) entry = new OrderEntry(map, s.units, who);
   const hl = entry.highlights();
   const orders = entry.toOrders();
+  const cue = save.lesson != null && !hl.selected && firstUnmet(course.lessons[save.lesson], orders);
+  if (cue) hl.units = [cue.order.unit];
   drawBoard({ highlights: hl, orders: orders.filter(o => o.type !== 'hold') });
   const mine = entry.mine;
   const sel = entry.selected && entry.unitAt(entry.selected);
   const again = f => () => { f(); sound.play('tap'); ordersScreen(who, true); };
   setPanel(statusBar(),
-    whoBar(who, ` · ${mine.length} units`),
+    advice(orders) ?? whoBar(who, ` · ${mine.length} units`),
     h('p', { class: 'hint' }, entry.hint()),
     ui.place && placeCard(ui.place),
     entry.pendingCoast && h('div', { class: 'row' }, ...entry.pendingCoast.coasts.map(c => h('button', { onclick: again(() => { entry.chooseCoast(c); }) }, COASTS[c][0].toUpperCase() + COASTS[c].slice(1)))),
@@ -254,7 +304,8 @@ function ordersScreen(who, keep = false) {
         h('button', { class: `ord ${entry.selected === u.at ? 'cur' : ''}`, onclick: again(() => { entry.cancel(); entry.tap(u.at); }) }, o ? describe(map, s.units, o, nameOf) : `${unitName(u)}: no order (holds)`),
         o && h('button', { class: 'x', 'aria-label': `Remove order for ${nameOf(u.at)}`, onclick: again(() => { entry.clearOrder(u.at); }) }, '✕'));
     })),
-    h('button', { class: 'primary', onclick: () => { if (mayseal(mine.length - orders.length)) submit(who, entry.toOrders()); } }, 'Seal the orders'));
+    h('button', { class: 'primary', onclick: () => { if (corrected(orders)) return; if (save.lesson != null || mayseal(mine.length - orders.length)) submit(who, entry.toOrders()); } }, 'Seal the orders'),
+    save.lesson != null && skipLesson());
 }
 
 const mayseal = missing => {
@@ -270,15 +321,16 @@ function retreatScreen(who) {
   ui.retreat ??= {};
   drawBoard({ dislodged: mine, highlights: {}, orders: [] });
   setPanel(statusBar(),
-    whoBar(who, ' · retreat or disband', 'alarmed'),
+    advice([]) ?? whoBar(who, ' · retreat or disband', 'alarmed'),
     ...mine.map(d => h('div', { class: 'card' }, h('b', {}, unitName(d)), h('span', { class: 'small' }, ` driven out by the attack from ${nameOf(d.by)}`),
       h('div', { class: 'row' },
         ...d.options.map(o => h('button', { class: ui.retreat[d.at] === o ? 'on' : '', onclick: () => { ui.retreat[d.at] = o; retreatScreen(who); } }, `To ${withCoast(o)}`)),
         h('button', { class: ui.retreat[d.at] == null ? 'on' : '', onclick: () => { ui.retreat[d.at] = null; retreatScreen(who); } }, 'Disband')))),
-    h('button', { class: 'primary', onclick: () => submit(who, mine.map(d => {
+    h('button', { class: 'primary', onclick: () => send(who, mine.map(d => {
       const ref = ui.retreat[d.at]; if (!ref) return { unit: d.at, type: 'retreat', to: null };
       const [to, toCoast] = ref.split('/'); return { unit: d.at, type: 'retreat', to, ...(toCoast ? { toCoast } : {}) };
-    })) }, 'Seal the retreats'));
+    })) }, 'Seal the retreats'),
+    save.lesson != null && skipLesson());
 }
 
 // ---------- builds ----------
@@ -287,7 +339,7 @@ function buildScreen(who) {
   ui.build ??= { builds: {}, disbands: new Set() };
   const B = ui.build;
   drawBoard({ highlights: { targets: delta > 0 ? buildSites(map, s, who) : [] }, orders: [] });
-  const done = () => submit(who, delta > 0
+  const done = () => send(who, delta > 0
     ? Object.entries(B.builds).filter(([, v]) => v).map(([at, v]) => ({ type: 'build', power: who, at, unitType: v.type, ...(v.coast ? { coast: v.coast } : {}) }))
     : [...B.disbands].map(at => ({ type: 'disband', power: who, at })));
   let body;
@@ -306,11 +358,13 @@ function buildScreen(who) {
     body = [h('p', { class: 'hint' }, `You must disband ${need}. ${B.disbands.size} chosen. Any you skip are removed for you (furthest from home first).`),
       h('div', { class: 'row' }, ...mine.map(u => h('button', { class: B.disbands.has(u.at) ? 'on' : '', onclick: () => { if (B.disbands.has(u.at)) B.disbands.delete(u.at); else if (B.disbands.size < need) B.disbands.add(u.at); buildScreen(who); } }, unitName(u))))];
   }
-  setPanel(statusBar(), whoBar(who, delta > 0 ? ' · builds' : ' · disbands', delta > 0 ? 'smug' : 'alarmed'), ...body,
-    h('button', { class: 'primary', onclick: done }, delta > 0 ? 'Seal the builds' : 'Seal the disbands'));
+  setPanel(statusBar(), advice([]) ?? whoBar(who, delta > 0 ? ' · builds' : ' · disbands', delta > 0 ? 'smug' : 'alarmed'), ...body,
+    h('button', { class: 'primary', onclick: done }, delta > 0 ? 'Seal the builds' : 'Seal the disbands'),
+    save.lesson != null && skipLesson());
 }
 
 // ---------- resolution ----------
+const send = (who, orders) => corrected(orders) || submit(who, orders);
 function submit(who, orders) {
   sound.play('seal');
   save.collected[who] = orders; save.queue.shift(); ui = {}; entry = null;
@@ -324,7 +378,7 @@ function resolveSeason() {
   let report = null;
   do {
     const prev = save.state, rand = rng(`${save.seed}-${prev.year}-${prev.season}-${prev.phase}`);
-    const theirs = pendingFor(prev).filter(p => !isHuman(p)).flatMap(p => botOrders(map, prev, p, save.seats[p], bots, rand));
+    const theirs = save.lesson != null ? course.lessons[save.lesson].others ?? [] : pendingFor(prev).filter(p => !isHuman(p)).flatMap(p => botOrders(map, prev, p, save.seats[p], bots, rand));
     const next = advance(map, prev, [...Object.values(save.collected).flat(), ...theirs]);
     if (prev.phase === 'orders') { save.turn = (save.turn ?? 0) + 1; report = next.report; }
     talk.push(...events(prev, next, { friends: save.friends, turn: save.turn, window: tunables.banter.friend_seasons }));
@@ -332,11 +386,11 @@ function resolveSeason() {
     log.push(...dispatches(prev, next));
     const { report: _, lost, ...clean } = next;
     save.state = clean; save.collected = {};
-  } while (!isOver(save.state) && save.state.phase !== 'orders' && !humansPending(save.state).length);
+  } while (save.lesson == null && !isOver(save.state) && save.state.phase !== 'orders' && !humansPending(save.state).length);
   save.results = { report, lines: log, was: first }; save.screen = 'results';
   sound.play(save.state.winner ? 'win' : report?.dislodged.length ? 'cannon' : report?.moves.some(m => !m.success) ? 'bounce' : 'telegraph', .25);
   persist(); render(true);
-  if (settings.get('banter') === 'on') gossipRound(exchanges(talk, lines, { max: tunables.banter.max_exchanges }));
+  if (save.lesson == null && settings.get('banter') === 'on') gossipRound(exchanges(talk, lines, { max: tunables.banter.max_exchanges }));
 }
 
 // One line per thing that happened.
@@ -379,11 +433,17 @@ async function gossipRound(talk) {
   view?.spotlight(null);
 }
 
-function results(fresh) {
+function drawResults(fresh, stay = false) {
   const r = save.results, s = save.state;
-  view.reset();
+  if (!stay) view.reset();
   view.draw({ units: s.units, centres: s.centres, standoffs: s.standoffs, report: r.report, dislodged: s.dislodged, highlights: {},
     march: fresh && r.report ? Object.fromEntries(r.report.moves.filter(m => m.success).map(m => [m.to, m.from])) : null });
+}
+
+function results(fresh) {
+  const r = save.results, s = save.state;
+  if (save.lesson != null) return lessonResults();
+  drawResults(fresh);
   setPanel(statusBar(), h('h2', {}, `Dispatches from ${r.was.season} ${r.was.year}`),
     h('ul', { class: 'log' }, ...(r.lines.length ? r.lines : [{ text: 'Nobody moved. Every ministry claims this was the plan.' }]).map(l => h('li', { class: l.ok === true ? 'ok' : l.ok === false ? 'bad' : '' }, l.text))),
     centreCounts(),
