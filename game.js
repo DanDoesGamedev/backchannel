@@ -1,9 +1,10 @@
 // Backchannel: local hotseat build. Orders for each power are entered in turn on one device,
 // hidden between turns, then the rules engine (src/engine) resolves the season.
-import { advance, buildSites, newGame } from './src/engine/index.js';
+import { advance, buildSites, events, exchanges, newGame, noteFriends } from './src/engine/index.js';
 import { OrderEntry, describe } from './src/ui/entry.js';
 import { createMapView } from './src/ui/mapview.js';
 import { $, h, kidsOf } from './src/ui/dom.js';
+import { closeDialogue, dialogue } from './src/ui/dialogue.js';
 import { portrait } from './src/ui/portrait.js';
 import * as settings from './src/ui/settings.js';
 import * as sound from './src/ui/sound.js';
@@ -13,7 +14,7 @@ const MAPS = { test: { file: 'data/maps/test.json', label: 'Test map', blurb: '3
                classic: { file: 'data/maps/classic.json', label: 'Classic Europe', blurb: '7 powers, 75 territories, first to 18 centres. Takes a while.' } };
 
 const json = f => fetch(f).then(r => r.json());
-const [powers, cast, tunables, gossip] = await Promise.all(['data/powers.json', 'data/commanders.json', 'data/tunables.json', 'data/territories.json'].map(json));
+const [lines, powers, cast, tunables, gossip] = await Promise.all(['data/lines.json', 'data/powers.json', 'data/commanders.json', 'data/tunables.json', 'data/territories.json'].map(json));
 const power = id => powers.find(p => p.id === id);
 const commander = id => cast.find(c => c.power === id); // null = the Permanent Secretary
 function bust(id, mood = 'neutral', cls = '') {
@@ -88,7 +89,7 @@ const settingsList = () => h('div', { class: 'settings' }, settings.ROWS.map(r =
 }));
 
 function menu() {
-  app.classList.add('menu'); view?.destroy(); view = null; map = null; save = null;
+  closeDialogue(); app.classList.add('menu'); view?.destroy(); view = null; map = null; save = null;
   const old = loadSave();
   setPanel(
     h('h1', {}, 'Backchannel'),
@@ -110,6 +111,7 @@ function menu() {
 }
 
 function render(fresh = false) {
+  closeDialogue();
   app.classList.remove('menu');
   const s = save.state;
   if (save.screen === 'results') return results(fresh);
@@ -260,35 +262,54 @@ function submit(who, orders) {
 function resolveSeason() {
   const prev = save.state, all = Object.values(save.collected).flat();
   const next = advance(map, prev, all);
-  const lines = [];
+  save.turn = (save.turn ?? 0) + (prev.phase === 'orders' ? 1 : 0);
+  const talk = exchanges(events(prev, next, { friends: save.friends, turn: save.turn, window: tunables.banter.friend_seasons }), lines, { max: tunables.banter.max_exchanges });
+  if (next.report && prev.phase === 'orders') save.friends = noteFriends(save.friends, prev, next.report, save.turn);
+  const log = [];
   if (prev.phase === 'orders') {
     const r = next.report;
     const unitAt = id => prev.units.find(u => u.at === id);
-    for (const m of r.moves) lines.push({ ok: m.success, text: `${unitName(unitAt(m.from))} → ${nameOf(m.to)}: ${m.success ? 'arrives' : 'bounced'}` });
-    for (const o of r.orders) if (o.type === 'support' && !o.success) lines.push({ ok: false, text: `${unitName(unitAt(o.unit))}: support cut` });
-    for (const d of r.dislodged) lines.push({ ok: false, text: `${power(d.power).name}: ${unitName(d)} driven out by the attack from ${nameOf(d.by)}` });
-    for (const d of next.lost ?? []) lines.push({ ok: false, text: `${power(d.power).name}: ${unitName(d)} had nowhere to go and is disbanded` });
-    if (r.standoffs.length) lines.push({ ok: null, text: `Standoff in ${r.standoffs.map(nameOf).join(', ')}` });
-    save.results = { report: r, lines, was: prev };
+    for (const m of r.moves) log.push({ ok: m.success, text: `${unitName(unitAt(m.from))} → ${nameOf(m.to)}: ${m.success ? 'arrives' : 'bounced'}` });
+    for (const o of r.orders) if (o.type === 'support' && !o.success) log.push({ ok: false, text: `${unitName(unitAt(o.unit))}: support cut` });
+    for (const d of r.dislodged) log.push({ ok: false, text: `${power(d.power).name}: ${unitName(d)} driven out by the attack from ${nameOf(d.by)}` });
+    for (const d of next.lost ?? []) log.push({ ok: false, text: `${power(d.power).name}: ${unitName(d)} had nowhere to go and is disbanded` });
+    if (r.standoffs.length) log.push({ ok: null, text: `Standoff in ${r.standoffs.map(nameOf).join(', ')}` });
+    save.results = { report: r, lines: log, was: prev };
   } else if (prev.phase === 'retreats') {
     for (const d of prev.dislodged) {
       const u = next.units.find(x => x.power === d.power && d.options.some(o => o.split('/')[0] === x.at) && !prev.units.some(y => y.at === x.at));
-      lines.push({ ok: !!u, text: `${power(d.power).name}: ${unitName(d)} ${u ? `falls back to ${nameOf(u.at)}` : 'is disbanded'}` });
+      log.push({ ok: !!u, text: `${power(d.power).name}: ${unitName(d)} ${u ? `falls back to ${nameOf(u.at)}` : 'is disbanded'}` });
     }
-    save.results = { lines, was: prev };
+    save.results = { lines: log, was: prev };
   } else {
-    for (const u of next.units) if (!prev.units.some(x => x.at === u.at)) lines.push({ ok: true, text: `${power(u.power).name} raises ${unitName(u)}` });
-    for (const u of prev.units) if (!next.units.some(x => x.at === u.at)) lines.push({ ok: false, text: `${power(u.power).name} disbands ${unitName(u)}` });
-    save.results = { lines, was: prev };
+    for (const u of next.units) if (!prev.units.some(x => x.at === u.at)) log.push({ ok: true, text: `${power(u.power).name} raises ${unitName(u)}` });
+    for (const u of prev.units) if (!next.units.some(x => x.at === u.at)) log.push({ ok: false, text: `${power(u.power).name} disbands ${unitName(u)}` });
+    save.results = { lines: log, was: prev };
   }
-  for (const [id, p] of Object.entries(next.centres)) if (prev.centres[id] !== p) lines.push({ ok: true, text: `${power(p).name} takes the centre at ${nameOf(id)}` });
-  if (next.phase === 'over' || next.winner) lines.push({ ok: true, text: `${power(next.winner).name} holds ${map.win_centres} centres and wins.` });
+  for (const [id, p] of Object.entries(next.centres)) if (prev.centres[id] !== p) log.push({ ok: true, text: `${power(p).name} takes the centre at ${nameOf(id)}` });
+  if (next.phase === 'over' || next.winner) log.push({ ok: true, text: `${power(next.winner).name} holds ${map.win_centres} centres and wins.` });
   const { report, lost, ...clean } = next;
   save.state = clean;
   save.collected = {}; save.screen = 'results';
   const r = save.results.report;
   sound.play(next.winner ? 'win' : r?.dislodged.length ? 'cannon' : r?.moves.some(m => !m.success) ? 'bounce' : 'telegraph', .25);
   persist(); render(true);
+  if (settings.get('banter') === 'on') gossipRound(talk);
+}
+
+// Commanders discuss the season: the speaker on the left, the reply on the right, the province ringed on the map.
+const inText = (raw, about, place) => {
+  const t = raw.replaceAll('{them}', about ? power(about).in_text : 'somebody').replaceAll('{place}', place ? nameOf(place) : 'there');
+  return t.replace(/(^|[.!?] )([a-z])/g, (_, gap, c) => gap + c.toUpperCase());
+};
+async function gossipRound(talk) {
+  if (!talk.length) return;
+  const beats = talk.flatMap(x => x.beats.map((b, i) => ({
+    bust: () => bust(b.power, b.mood), name: `${commander(b.power).name}, ${power(b.power).name}`, text: inText(b.text, b.about, x.place),
+    side: i ? 'right' : 'left', show: () => view?.spotlight(x.place),
+  })));
+  await dialogue(app, beats, { onStep: () => sound.play('tap') });
+  view?.spotlight(null);
 }
 
 function results(fresh) {

@@ -120,7 +120,7 @@ export function createMapView(host, map, powers, onTap, { nameOf, tunables }) {
   watch.observe(svg);
 
   // ---- drawing ----
-  const spot = u => { const [x, y] = map.territories[u.at].pos; return [x + (u.coast === 'nc' ? -12 : u.coast === 'sc' ? 12 : u.coast === 'ec' ? 14 : 0), y - 1]; };
+  const spot = u => { const [x, y] = map.territories[u.at].pos; return [x + (u.by ? 20 : 0) + (u.coast === 'nc' ? -12 : u.coast === 'sc' ? 12 : u.coast === 'ec' ? 14 : 0), y - 1 + (u.by ? 16 : 0)]; }; // a dislodged unit stands aside for the victor
   const put = (g, [x, y]) => { g.style.transform = `translate(${x}px, ${y}px)`; };
   function unitToken(u, cls = '', from = null) {
     const g = el('g', { class: `unit ${u.type} ${cls}`, 'data-id': u.at }, gUnits);
@@ -167,7 +167,10 @@ export function createMapView(host, map, powers, onTap, { nameOf, tunables }) {
     for (const m of v.report?.moves ?? []) if (m.from !== m.to) arrow(m.from, m.to, m.success ? 'ok' : 'bad');
   }
 
-  return { svg, draw, rename,
+  // Ring one province while somebody is talking about it.
+  function spotlight(id) { gMark.querySelector('.spot')?.remove(); mark(id, 'spot'); }
+
+  return { svg, draw, rename, spotlight,
     zoomIn: () => zoomBtn(1 / 1.4), zoomOut: () => zoomBtn(1.4), reset: () => { refit = whole; whole(); },
     fit: list => { refit = () => fit(list); refit(); }, destroy: () => watch.disconnect() };
 }

@@ -2,6 +2,7 @@
 const KEY = 'backchannel.settings.v1';
 export const ROWS = [
   { id: 'sound', label: 'Sound', options: [['on', 'on'], ['quiet', 'quiet'], ['off', 'off']] },
+  { id: 'banter', label: 'Commanders talk', options: [['on', 'on'], ['off', 'off']] },
   { id: 'names', label: 'Place names', options: [['proper', 'on the map'], ['satire', 'as gossiped']] },
   { id: 'confirm', label: 'Ask before sealing', options: [['missing', 'if orders are missing'], ['always', 'always'], ['never', 'never']] },
   { id: 'text', label: 'Text size', options: [['normal', 'normal'], ['large', 'large']] },

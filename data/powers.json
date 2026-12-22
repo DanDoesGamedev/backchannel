@@ -5,7 +5,8 @@
     "name": "Brexited Isles",
     "leader_title": "The Minister",
     "colour": "#8b2e3c",
-    "commander": "apologising-admiral"
+    "commander": "apologising-admiral",
+    "in_text": "the Brexited Isles"
   },
   {
     "id": "germany",
@@ -13,7 +14,8 @@
     "name": "Underprussia",
     "leader_title": "The Bureaucrat",
     "colour": "#5b6770",
-    "commander": "colonel-verspaetung"
+    "commander": "colonel-verspaetung",
+    "in_text": "Underprussia"
   },
   {
     "id": "france",
@@ -21,7 +23,8 @@
     "name": "Gall",
     "leader_title": "The Grumbler",
     "colour": "#2f6fb0",
-    "commander": "general-grognon"
+    "commander": "general-grognon",
+    "in_text": "Gall"
   },
   {
     "id": "italy",
@@ -29,7 +32,8 @@
     "name": "Roaming Empire",
     "leader_title": "The Elector",
     "colour": "#3f8f5a",
-    "commander": "il-commendatore"
+    "commander": "il-commendatore",
+    "in_text": "the Roaming Empire"
   },
   {
     "id": "austria-hungary",
@@ -37,7 +41,8 @@
     "name": "Habsbourgeois",
     "leader_title": "The Aristocrat",
     "colour": "#c9a227",
-    "commander": "duel-monarchs"
+    "commander": "duel-monarchs",
+    "in_text": "the Habsbourgeois"
   },
   {
     "id": "russia",
@@ -45,7 +50,8 @@
     "name": "The Everwinter",
     "leader_title": "The Pessimist",
     "colour": "#7b5ea7",
-    "commander": "fatalist-marshal"
+    "commander": "fatalist-marshal",
+    "in_text": "the Everwinter"
   },
   {
     "id": "turkey",
@@ -53,6 +59,7 @@
     "name": "Sublime Port Authority",
     "leader_title": "The Vizier",
     "colour": "#d9822b",
-    "commander": "backwards-hodja"
+    "commander": "backwards-hodja",
+    "in_text": "the Sublime Port Authority"
   }
 ]
