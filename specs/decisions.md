@@ -43,3 +43,5 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | The clock starts when every person has opened their link, stops after three deadlines nobody met, and a match is deleted after 60 quiet days | No abandoned match pings Discord or uses the free plan for ever | |
 | 2026-12-22 | Turn notifications go to a Discord webhook per match. WhatsApp gets a share button on invitations, not a bot | Dan asked for Discord, and WhatsApp if possible. A WhatsApp bot needs a Meta business account and paid messages | |
 | 2026-12-22 | Computers in online matches are Easy or Normal only | Seven Hard ones take about 100 ms a turn; Cloudflare's pages disagree on whether the free plan allows more than 10 ms | |
+| 2026-12-22 | Version 1.1: solo play, tutorial, new quick map, commanders and banter, war-office look | Dan asked for x.1 | |
+| 2026-12-22 | itch.io package is built by `scripts/itch.mjs` (hub scripts copied in, Quit opens the hub in a new tab) and pushed with butler from `.github/workflows/itch.yml` when the version changes | Dan asked for a butler push; the key stays in GitHub secrets | |

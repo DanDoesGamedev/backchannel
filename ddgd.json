@@ -3,7 +3,7 @@
   "tag": "Diplomacy clone · solo or pass-and-play",
   "detail": "Seven great powers smile, promise, and open every order at once. Play the computer or pass the device. Dry political humour.",
   "status": "live",
-  "version": "1.0",
+  "version": "1.1",
   "order": 100,
   "shots": {
     "steps": [

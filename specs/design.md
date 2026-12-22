@@ -4,7 +4,7 @@
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
-| Planned | multi-week (about 8 to 12 weekends) | online async, up to 7 | Vanilla JS + SVG; Cloudflare Worker + Durable Objects (proposed, issue #2) | Diplomacy (board game), clone |
+| Live (1.1); by post built, not switched on | multi-week (about 8 to 12 weekends) | 1 to 7: alone, one device, or by post | Vanilla JS + SVG; Cloudflare Worker + Durable Objects | Diplomacy (board game), clone |
 
 **Kill if:** players stop sending letters by turn 3.
 
