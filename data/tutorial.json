@@ -1,0 +1,77 @@
+{
+  "power": "france",
+  "map": "test",
+  "lessons": [
+    {
+      "id": "hold", "title": "Doing nothing",
+      "intro": "Good morning, Minister. I am the Permanent Secretary. You are Gall, and this is a map. Try not to be alarmed by either.",
+      "units": [["france", "army", "par"], ["france", "fleet", "bre"], ["germany", "army", "mun"]],
+      "tasks": [{ "order": { "unit": "par", "type": "hold" }, "text": "Tap the army in Paris, then tap it again. That orders it to hold. It is what we do best." }],
+      "after": "The army stood still. In government, Minister, that is a policy.",
+      "expect": { "par": "france" }
+    },
+    {
+      "id": "move", "title": "Doing something",
+      "intro": "I see you wish to be decisive. How courageous.",
+      "units": [["france", "army", "par"], ["france", "fleet", "bre"], ["germany", "army", "ber"]],
+      "tasks": [{ "order": { "unit": "par", "type": "move", "to": "bur" }, "text": "Tap the army in Paris, then tap Burgundy. Green provinces are within reach. The rest are ambition." }],
+      "after": "One step per season. Armies walk, fleets float, and neither may do the other. You very nearly had it wrong.",
+      "expect": { "bur": "france" }
+    },
+    {
+      "id": "bounce", "title": "Wanting the same thing",
+      "intro": "Underprussia also wants Burgundy. They have told us they do not, which is how we know.",
+      "units": [["france", "army", "par"], ["france", "fleet", "bre"], ["germany", "army", "mun"]],
+      "others": [{ "unit": "mun", "type": "move", "to": "bur" }],
+      "tasks": [{ "order": { "unit": "par", "type": "move", "to": "bur" }, "text": "Send Paris to Burgundy once more. All orders open together, so do watch closely." }],
+      "after": "One against one: a bounce. Nobody moves, and both sides announce a victory.",
+      "expect": { "par": "france", "mun": "germany", "bur": null }
+    },
+    {
+      "id": "support", "title": "Asking for help",
+      "intro": "Strength wins, Minister, and each support adds one. Do ask for help. It is the only sign of weakness I recommend.",
+      "units": [["france", "army", "par"], ["france", "army", "gas"], ["germany", "army", "mun"]],
+      "others": [{ "unit": "mun", "type": "move", "to": "bur" }],
+      "tasks": [
+        { "order": { "unit": "par", "type": "move", "to": "bur" }, "text": "First, Paris to Burgundy again. Yes, again." },
+        { "order": { "unit": "gas", "type": "support", "target": "par", "to": "bur" }, "text": "Now tap Gascony, press Support, tap Paris, then tap Burgundy. The order matters. It usually does." }
+      ],
+      "after": "Two beats one. Had anybody attacked Gascony, its support would have been cut. I mention it because somebody will.",
+      "expect": { "bur": "france", "gas": "france", "mun": "germany" }
+    },
+    {
+      "id": "convoy", "title": "Getting one's feet wet",
+      "intro": "An army may cross water if a fleet at sea carries it. Both must be told. One forgets this only once.",
+      "units": [["france", "army", "bre"], ["france", "fleet", "eng"], ["britain", "fleet", "lon"]],
+      "tasks": [
+        { "order": { "unit": "eng", "type": "convoy", "target": "bre", "to": "bel" }, "text": "Tap the fleet in the English Channel, press Convoy, tap Brest, then tap Belgium." },
+        { "order": { "unit": "bre", "type": "move", "to": "bel" }, "text": "Now tell the army. Tap Brest, then tap Belgium. It would be awkward to send only the boat." }
+      ],
+      "after": "They arrived, and only mildly unwell. A fleet that is driven out drops its passengers, so choose your sailors.",
+      "expect": { "bel": "france", "eng": "france" }
+    },
+    {
+      "id": "retreat", "title": "Leaving with dignity",
+      "intro": "I regret to say we have been thrown out of Burgundy. Two against one. I did draft a memo.",
+      "phase": "retreats",
+      "units": [["germany", "army", "bur"], ["germany", "army", "bel"], ["france", "fleet", "bre"]],
+      "dislodged": { "power": "france", "type": "army", "at": "bur", "coast": null, "by": "mun", "options": ["par", "gas"] },
+      "tasks": [{ "order": { "type": "retreat" }, "text": "Choose where the army falls back to. It may not enter an occupied province, or the one its attacker came from." }],
+      "nudge": "Disbanding is tidy, Minister, but let us keep this one. Pick a province.",
+      "after": "A retreat, not a defeat. The distinction is made in the press office.",
+      "expect": { "bur": "germany" }
+    },
+    {
+      "id": "build", "title": "Spending other people's money",
+      "intro": "Each autumn, whoever stands on a supply centre, marked with a brass star, owns it. You hold three and have two units.",
+      "phase": "builds", "season": "autumn",
+      "units": [["france", "army", "bel"], ["france", "fleet", "eng"], ["germany", "army", "mun"], ["germany", "army", "ber"]],
+      "centres": { "bel": "france" },
+      "tasks": [{ "order": { "type": "build" }, "text": "One new unit is yours. Raise it in Paris or Brest. Fleets need a coast, and Paris, I must inform you, has none." }],
+      "nudge": "You have not chosen a unit, Minister. The Treasury will think you are ill.",
+      "after": "One centre feeds one unit. Lose centres and you must disband. That is all of it, Minister. The rest is lying.",
+      "expect": {}
+    }
+  ],
+  "farewell": "You are now as ready as anybody has ever been, which is to say, not at all. I suggest a small war first."
+}

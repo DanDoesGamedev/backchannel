@@ -48,7 +48,7 @@ button.primary:hover { background:#8d2320; }
 }
 
 /* ---- board ---- */
-.board { width:100%; height:100%; display:block; touch-action:none; user-select:none; -webkit-user-select:none; background:#8f6f49; }
+.board { -webkit-tap-highlight-color:transparent; width:100%; height:100%; display:block; touch-action:none; user-select:none; -webkit-user-select:none; background:#8f6f49; }
 .water { fill:var(--sea); } .wave { fill:none; stroke:var(--sea-ink); stroke-width:.7; opacity:.38; }
 .neatline { fill:none; stroke:var(--ink); stroke-width:2.5; pointer-events:none; } .neatline.thin { stroke-width:.8; }
 .coastline path { fill:none; stroke-linejoin:round; pointer-events:none; }
@@ -106,13 +106,15 @@ p { margin:8px 0; }
 .log { list-style:none; padding:0; margin:0; font:.86em/1.35 var(--type); } .log li { padding:6px 0 5px; border-bottom:1px solid #8c724866; } .log .ok { color:var(--good); } .log .bad { color:var(--bad); }
 details { margin-top:18px; } summary { cursor:pointer; min-height:44px; padding:10px 0; font-weight:700; } details ul { margin-top:0; padding-left:20px; }
 .settings { display:grid; gap:8px; margin:0 0 8px; } .settings button { text-align:left; }
-.ddgd-quit { border-radius:0 !important; font-family:var(--serif) !important; font-size:1em !important; }
+.ddgd-quit { color:var(--ink-2); border-radius:0 !important; font-family:var(--serif) !important; font-size:1em !important; }
 .foot { text-align:center; margin-top:18px; }
 
 .seat { display:grid; grid-template-columns:56px 1fr auto; align-items:center; gap:12px; padding:6px 0 6px 10px; border-left:8px solid var(--c); border-bottom:1px solid #8c724866; margin:4px 0; } .seat label b { display:block; line-height:1.2; }
 select, input, textarea { font:inherit; color:var(--ink); background:var(--paper-3); border:1px solid var(--ink-2); border-radius:0; min-height:44px; padding:8px 10px; max-width:100%; }
 .busts { justify-content:center; }
 @media (max-width:480px) { .seat { grid-template-columns:44px minmax(0,1fr) 142px; gap:8px; padding-left:6px; } .seat label { font-size:.92em; } .seat .bust { width:44px; } .seat select { padding:6px 2px; font-size:.88em; } }
+
+.counsel { display:flex; gap:12px; align-items:flex-start; padding:10px 12px; margin:6px 0 10px; background:var(--paper-3); border:1px solid var(--ink-2); } .counsel p { margin:0 0 6px; } .counsel p:last-child { margin:0; }
 
 /* the sealed dispatch handed from player to player */
 .envelope { position:relative; margin:12px 0; padding:74px 18px 20px; text-align:center; background:var(--paper-3); border:1px solid var(--rule); box-shadow:0 3px 8px #0004; overflow:hidden; }
