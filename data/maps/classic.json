@@ -2,6 +2,7 @@
  "id": "classic",
  "name": "Classic Europe",
  "win_centres": 18,
+  "seats": { "france": "strong seat", "turkey": "strong seat", "britain": "strong seat", "italy": "fair seat", "austria-hungary": "hard seat", "germany": "hard seat", "russia": "hard seat" },
  "view": [
   1000,
   760

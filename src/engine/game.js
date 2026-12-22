@@ -4,7 +4,8 @@
 // state: { year, season: 'spring'|'autumn', phase: 'orders'|'retreats'|'builds',
 //          units: [{power,type,at,coast?}], centres: {province: power},
 //          dislodged: [{power,type,at,coast?,by,options:[ref]}],
-//          standoffs: [province], adjust: {power: +builds | -disbands}, winner: power|null }
+//          standoffs: [province], adjust: {power: +builds | -disbands}, winner: power|null,
+//          draw: [powers] when it ends level, last_year: optional year after which the game stops }
 
 import { adjudicate } from './adjudicator.js';
 import { armyNeighbours, fleetRefs, fleetNeighbourIds, homeCentres, splitRef, supplyCentres } from './map.js';
@@ -24,7 +25,7 @@ const count = (arr, p) => arr.filter(x => x.power === p).length;
 
 // Who is who in the state's current phase: pass the right kind of orders.
 export function advance(map, state, orders = []) {
-  if (state.winner) throw new Error('game is over');
+  if (state.winner || state.draw) throw new Error('game is over');
   if (state.phase === 'orders') return afterMovement(map, resolveOrders(map, state, orders));
   if (state.phase === 'retreats') return afterMovement(map, resolveRetreats(map, state, orders));
   if (state.phase === 'builds') return nextYear(resolveBuilds(map, state, orders));
@@ -91,6 +92,10 @@ function afterAutumn(map, state) {
     if (d) adjust[p] = d;
   }
   if (winner) return { ...s, winner, adjust, phase: 'over' };
+  if (s.last_year && s.year >= s.last_year) { // short game: the bell rings, most centres wins, a tie is a draw
+    const top = Math.max(...Object.values(tally)), lead = Object.keys(tally).filter(p => tally[p] === top);
+    return lead.length === 1 ? { ...s, winner: lead[0], adjust, phase: 'over' } : { ...s, draw: lead, adjust, phase: 'over' };
+  }
   if (Object.keys(adjust).length) return { ...s, adjust, phase: 'builds' };
   return nextYear(s);
 }

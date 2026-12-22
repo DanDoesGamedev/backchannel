@@ -1,0 +1,25 @@
+{
+  "id": "blacksea",
+  "name": "The Black Sea Question",
+  "win_centres": 5,
+  "view": [800,660],
+  "expect": {"supply_centres":9,"home_centres":{"austria-hungary":2,"russia":2,"turkey":2}},
+  "territories": {
+    "wbs": {"name":"Western Black Sea","type":"sea","fleet":["glt","ode","vrn","azo","sbs"],"pos":[331,330]},
+    "bud": {"name":"Budapest","type":"land","supply":true,"home":"austria-hungary","army":["glt","gal","mac"],"pos":[81,330]},
+    "glt": {"name":"Galatz","type":"coast","supply":true,"home":"austria-hungary","army":["bud","ode","vrn"],"fleet":["wbs","ode","vrn"],"pos":[204,330]},
+    "ode": {"name":"Odessa","type":"coast","supply":true,"army":["glt","sev","gal"],"fleet":["glt","sev","wbs","azo"],"pos":[302,178]},
+    "gal": {"name":"Galicia","type":"land","army":["bud","mos","ode"],"pos":[240,83]},
+    "azo": {"name":"Sea of Azov","type":"sea","fleet":["sev","bat","ode","wbs","sbs"],"pos":[435,276]},
+    "mos": {"name":"Moscow","type":"land","supply":true,"home":"russia","army":["sev","arm","gal"],"pos":[560,83]},
+    "sev": {"name":"Sevastopol","type":"coast","supply":true,"home":"russia","army":["mos","bat","ode"],"fleet":["azo","bat","ode"],"pos":[498,178]},
+    "bat": {"name":"Batum","type":"coast","supply":true,"army":["sev","sin","arm"],"fleet":["sev","sin","azo","sbs"],"pos":[596,330]},
+    "arm": {"name":"Armenia","type":"land","army":["mos","ank","bat"],"pos":[719,330]},
+    "sbs": {"name":"Southern Black Sea","type":"sea","fleet":["sin","vrn","bat","wbs","azo"],"pos":[435,384]},
+    "ank": {"name":"Ankara","type":"land","supply":true,"home":"turkey","army":["sin","mac","arm"],"pos":[560,577]},
+    "sin": {"name":"Sinope","type":"coast","supply":true,"home":"turkey","army":["ank","vrn","bat"],"fleet":["sbs","vrn","bat"],"pos":[498,482]},
+    "vrn": {"name":"Varna","type":"coast","supply":true,"army":["sin","glt","mac"],"fleet":["sin","glt","sbs","wbs"],"pos":[302,482]},
+    "mac": {"name":"Macedonia","type":"land","army":["ank","bud","vrn"],"pos":[240,577]}
+  },
+  "start": {"units":[{"power":"austria-hungary","type":"army","at":"bud"},{"power":"austria-hungary","type":"fleet","at":"glt"},{"power":"russia","type":"army","at":"mos"},{"power":"russia","type":"fleet","at":"sev"},{"power":"turkey","type":"army","at":"ank"},{"power":"turkey","type":"fleet","at":"sin"}]}
+}

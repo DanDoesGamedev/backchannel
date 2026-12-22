@@ -1,7 +1,7 @@
 {
   "title": "Backchannel",
-  "tag": "Diplomacy clone \u00b7 online play-by-post",
-  "detail": "Seven great powers bargain by letter, then every order resolves at once. Pass-and-play on one device. Dry political humour.",
+  "tag": "Diplomacy clone · solo or pass-and-play",
+  "detail": "Seven great powers smile, promise, and open every order at once. Play the computer or pass the device. Dry political humour.",
   "status": "live",
   "version": "1.0",
   "order": 100,
@@ -11,10 +11,10 @@
         "text": "Classic Europe"
       },
       {
-        "click": ".envelope .primary"
+        "click": ".setup .primary"
       },
       {
-        "wait": 600
+        "wait": 800
       }
     ],
     "count": 3,
