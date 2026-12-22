@@ -1,0 +1,49 @@
+name: Publish to itch.io
+
+# Pushes the game to itch.io with butler whenever the version in ddgd.json changes on main, or by hand.
+# Needs a secret BUTLER_API_KEY (repository or organization) and an existing itch page. Without the key it stops, green.
+
+on:
+  push:
+    branches: [main]
+    paths: ['ddgd.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itch
+
+env:
+  ITCH_TARGET: dandoesathing/backchannel:html5
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the package
+        run: node scripts/itch.mjs
+      - id: gate
+        name: Is there anything to publish?
+        run: |
+          new=$(node -p "require('./ddgd.json').version"); old=$(git show HEAD^:ddgd.json 2>/dev/null | node -p "JSON.parse(require('fs').readFileSync(0)).version" || true)
+          echo "version=$new" >> "$GITHUB_OUTPUT"
+          if [ -z "$BUTLER_API_KEY" ]; then echo "::notice::Not published: the secret BUTLER_API_KEY is not available to this repository."
+          elif [ "$GITHUB_EVENT_NAME" = push ] && [ "$new" = "$old" ]; then echo "::notice::Not published: still version $new."
+          else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.gate.outputs.go
+        name: Push with butler
+        run: |
+          curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler && chmod +x butler/butler
+          ./butler/butler push _itch "$ITCH_TARGET" --userversion "${{ steps.gate.outputs.version }}" \
+            || { echo "::error::butler could not push. Does the itch page $ITCH_TARGET exist, and is the key for that account?"; exit 1; }

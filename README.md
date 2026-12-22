@@ -1,17 +1,33 @@
-# DDGD.io template
+# Backchannel
 
-Template for browser games on [dandoesgamedev.github.io](https://dandoesgamedev.github.io/).
-Each game gets its own repo, its own page at `https://dandoesgamedev.github.io/<repo>/`, and a card on the hub automatically.
+Seven great powers bargain, promise, and open every order at once. A Diplomacy clone with dry political humour, for the browser.
 
-## New game checklist
+**Play:** <https://dandoesgamedev.github.io/backchannel.io/>
 
-1. **Use this template** → owner **DanDoesGamedev**, name e.g. `giant-lob.io`, **Public**.
-2. **Settings → Pages → Source: GitHub Actions** (one-time; the workflow can't switch this on itself).
-3. Edit `ddgd.json` (title, tag, detail). Set `"status": "live"` when it's ready to show.
-4. Replace `REPO` in `index.html`'s Open Graph tags; add a 1200×630 `og.jpg`.
-5. Fill in `specs/design.md` (copy of the design template) and open issues from the **Epic** and **Feature** templates.
-6. Push to `main`. The **Check and deploy** workflow publishes the page.
-7. The hub lists the game on its next hourly **Sync games** run (or run it by hand in the hub repo's Actions tab).
+| Way to play | State |
+|---|---|
+| Alone, against Easy, Normal or Hard computers | Live |
+| Pass one device round the table | Live |
+| By post: own devices, private letters, deadlines | Built and tested. Needs a Cloudflare account: [`specs/online-setup.md`](specs/online-setup.md) |
+
+New players start with the Permanent Secretary: seven short lessons on the title page.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `npm test` | Rules, computers, balance sims, tutorial, server |
+| `npm run validate` | Checks `ddgd.json` and the maps |
+| `node scripts/sim.mjs --map classic --games 49 --years 7 --out report.md` | Full balance report. Last one: [`specs/balance.md`](specs/balance.md) |
+| `node scripts/itch.mjs` | Builds the itch.io package in `_itch/` |
+| `npx wrangler dev --config server/wrangler.jsonc` | Runs the match server locally. Then open the game on localhost with `?server=http://localhost:8787` |
+
+## Releasing
+
+1. Change `version` in `ddgd.json` and merge to `main`
+2. `deploy.yml` publishes to GitHub Pages
+3. `itch.yml` pushes to itch.io, if the secret `BUTLER_API_KEY` is available and the itch page exists
+4. `server.yml` updates the match server, if the Cloudflare secrets are set
 
 ## How the hub finds games
 
@@ -48,20 +64,20 @@ If it covers something of yours:
 
 | Path | What |
 |---|---|
-| `index.html` | Page shell with the **Quit** button back to the hub |
-| `game.js` | Entry point |
+| `index.html`, `game.js`, `style.css` | The page and its screens |
 | `specs/design.md` | Design plan: loop, rules, data schemas, MVP, roadmap (template to fill in) |
 | `specs/decisions.md` | Append-only decisions log |
 | `.github/ISSUE_TEMPLATE/` | **Epic** (one per game) and **Feature** (one thing per issue) |
 | `data/` | Content as JSON (cards, units, levels) and `tunables.json` for feel constants |
 | `scripts/validate-manifest.mjs` | Manifest check, run in CI |
 | `scripts/validate-map.mjs` | Map and start-position check, run in CI (`npm run validate`) |
-| `game.js`, `style.css` | Pass-and-play app (menu, orders, retreats, builds, results) |
-| `src/ui/` | SVG board (`mapview.js`), outline generator (`voronoi.js`), order entry state machine (`entry.js`) |
-| `src/engine/` | Rules engine: adjudicator, retreats, builds. Pure JS, no UI (`npm test`) |
-| `data/maps/test.json` | 14-territory test map (convoy route, split coast) |
-| `data/maps/classic.json` | Classic Europe: 75 territories, 34 centres, split coasts |
-| `data/start.json` | Classic 1901 powers, home centres and starting units |
+| `src/engine/` | Rules engine: adjudicator, retreats, builds, banter events. Pure JS, no UI |
+| `src/season.js` | Resolves one season, for the page and for the server |
+| `src/bots/` | Computer players. Their knobs are in `data/bots.json` |
+| `src/ui/` | Board, order entry, portraits, dialogue, sound, settings, tutorial helpers, by-post screens |
+| `server/` | Match server for play by post (Cloudflare Worker) |
+| `data/maps/` | Classic Europe (75 provinces), The Black Sea Question (15), and the 14-province training map |
+| `data/tutorial.json`, `data/lines.json`, `data/commanders.json` | Lessons, banter, cast |
 | `.github/workflows/deploy.yml` | Check on PRs; check and deploy on `main` |
 
 ## Gameplay screenshots
