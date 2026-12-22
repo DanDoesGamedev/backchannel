@@ -1,5 +1,6 @@
 {
   "sound": { "master": 0.5, "quiet": 0.4 },
   "motion": { "march_ms": 900 },
+  "banter": { "max_exchanges": 8, "friend_seasons": 3 },
   "map": { "border_wobble": 0.09, "fit_padding": 90, "min_view": 0.16, "names_below": 460 }
 }

@@ -1,0 +1,93 @@
+{
+  "britain": {
+    "bounce": ["We knocked at {place}. Somebody knocked back. Awfully sorry.", "Bit of a queue at {place}. We shall wait. We are good at it.", "No, no, after you, {them}. Oh. You meant us to leave."],
+    "dislodge": ["So sorry, {them}. We seem to be standing in your {place}.", "I do hope this isn't awkward. We'll be needing {place}.", "Frightfully rude of us. Please forward your post."],
+    "dislodged": ["We have left {place}. It was getting rather crowded, with shells.", "Slight reversal at {place}. Morale is damp.", "Not at all, {them}. We were just going. Quickly."],
+    "betray": ["{them}, I'm afraid the friendship has developed a leak.", "We meant every word of the treaty. Just not in that order.", "I feel dreadful about {place}. Not enough to give it back."],
+    "betrayed": ["I see. I had already written you a Christmas card.", "One doesn't wish to say 'treachery'. One wishes to shout it.", "How very disappointing, {them}. That is the strongest word I own."],
+    "cut": ["We were about to help. Then somebody fired on the help.", "Our support was withdrawn, along with most of the rigging.", "Terribly sorry, chaps. We were interrupted by {them}."],
+    "gain": ["{place} is ours. We shall be insufferable about it, quietly.", "We've popped our flag on {place}. Do say if it's in the way.", "{place} has joined us. It was not strictly asked."],
+    "lose": ["We've misplaced {place}. It was here a moment ago.", "{place} has gone. We never liked the weather there.", "A small territorial economy. We shall manage without {place}."],
+    "eliminated": ["Well. That appears to be that. Sorry to have been a bother.", "The last ship is going down. Tea will be served on the upper deck.", "We should like to report a slight problem with existing."],
+    "win": ["We've won? How embarrassing. I'm so sorry, everyone.", "The sun will not set on this. We've asked it not to.", "Victory. One tries not to smile. One is failing."],
+    "draw": ["A draw. The most civilised way to have wasted everybody's time.", "Shall we call it even and never speak of it?", "Honours shared. Biscuits not."]
+  },
+  "germany": {
+    "bounce": ["The arrival at {place} is cancelled. Passengers should use {place} tomorrow.", "Track occupied by {them}. This was not in the timetable.", "We were on time. It was {place} that was not ready."],
+    "dislodge": ["{place} is taken. Eleven minutes late. Somebody will hear about this.", "{them}, your permit for {place} has expired. We have stamped it.", "Evacuate {place} in alphabetical order, please."],
+    "dislodged": ["{place} is closed for engineering works.", "A retreat? No. A rail replacement service.", "We leave {place} by the marked exits, in dignity, on fire."],
+    "betray": ["{them}, see clause nineteen of our friendship. In the small print. On the back.", "The alliance was valid until this morning. We did send a form.", "Nothing personal. It is a scheduled betrayal."],
+    "betrayed": ["This is highly irregular. You did not give notice.", "{them}! We had that treaty laminated!", "I will need this treachery in writing. Three copies."],
+    "cut": ["Support delayed due to {them} on the line.", "Our assistance is held at a signal. The signal is exploding.", "The supporting unit regrets. A connection was missed."],
+    "gain": ["{place} is now correctly filed.", "{place} joins the network. First train: eventually.", "We have measured {place}. It is the right size."],
+    "lose": ["{place} has been removed from the map. The map office is furious.", "We have lost {place}. It is not in any of the drawers.", "Service to {place} is withdrawn. We apologise for the geography."],
+    "eliminated": ["This empire terminates here. All change, please.", "We leave the war at 14:07. It is 15:30.", "The plan contained no page for this. I have checked twice."],
+    "win": ["Victory! Three seasons late, but correctly documented.", "Europe is ours. Please queue behind the yellow line.", "We have won. Celebration is permitted from six until half past."],
+    "draw": ["A draw. Signed, countersigned, and equally unsatisfying to all.", "Nobody wins. At least it is organised.", "The war ends on time. This alone is a triumph."]
+  },
+  "france": {
+    "bounce": ["{place} is blocked. Naturally. Everything is blocked.", "We advance, we bounce, nobody apologises. Typical.", "I said {place} was a bad idea. I said it while ordering it."],
+    "dislodge": ["We have {place}. The kitchens are a disgrace.", "{them} has left {place}. They could at least have tidied.", "A victory at {place}. I am exhausted and nobody claps."],
+    "dislodged": ["We are thrown out of {place}. At lunch. AT LUNCH.", "Fine. Keep {place}. The bread was stale.", "I retreat, but I retreat complaining."],
+    "betray": ["{them}, I was your friend. It was tiring.", "Do not look at me like that, {them}. You also were bored.", "The alliance was charming. The first act, at least."],
+    "betrayed": ["{them}! I complained about you, but I did not MEAN it!", "Stabbed, and with such an ugly knife.", "I expected this. I am still outraged. I can do both."],
+    "cut": ["We were helping! This is what one gets for helping!", "{them} interrupts. {them} always interrupts.", "The support has gone on strike. The strike was artillery."],
+    "gain": ["{place} is ours. More paperwork. Wonderful.", "We take {place}. It looked better from over there.", "Another province. Who will feed it? Me, I suppose."],
+    "lose": ["{place} is gone. I was in the middle of criticising it.", "They have taken {place}. They will not appreciate it. We did not either.", "Without {place}, we are poorer, and I have a new subject."],
+    "eliminated": ["So it ends. The service was slow and the company was worse.", "We are finished. I should like to speak to the manager of Europe.", "I leave the stage. The lighting was terrible anyway."],
+    "win": ["We have won everything. It is not what I hoped.", "Victory. Now they will expect it every time.", "All of Europe, and not one decent chair."],
+    "draw": ["A draw. Everybody is unhappy. At last, equality.", "Peace. We will find something wrong with it by Tuesday.", "Nobody won, and still I am owed an apology."]
+  },
+  "italy": {
+    "bounce": ["We did not fail at {place}. We visited the border.", "{them} was in the way. My cousin said they would not be.", "A rehearsal! The true advance on {place} is Thursday."],
+    "dislodge": ["{place} opens its gates! We had a man on the inside. He sells gates.", "{them}, my friend, {place} was only resting with you.", "A masterpiece. Entirely improvised. Do not ask how."],
+    "dislodged": ["We leave {place} by the back door. There is always a back door.", "The government that lost {place} has already resigned.", "{place}? We were only minding it for somebody."],
+    "betray": ["{them}, that promise was made by the previous cabinet.", "I gave you my word. I have others.", "We are still friends! Only the borders have fallen out."],
+    "betrayed": ["{them}! I introduced you to my mother!", "Betrayed! And before I could do it! The shame!", "This is how you repay a man who meant to betray you tomorrow?"],
+    "cut": ["We were supporting with the heart. The guns were busy.", "{them} has disturbed the arrangement. It was a delicate arrangement.", "The help is delayed. The minister for help has changed."],
+    "gain": ["{place} is ours! Quick, a statue, before they notice.", "We acquired {place}. The receipt is a family matter.", "{place} joins the Empire. For this week at least."],
+    "lose": ["{place} is lost, but the opera was full.", "We have less land now. It is easier to clean.", "{place} is gone. I blame the minister. I am the minister? I resign."],
+    "eliminated": ["The empire is over. The restaurant will continue.", "A fine finish! The audience is weeping. The audience is my cousin.", "We fall, but with excellent posture."],
+    "win": ["We won? By the official plan? No. Certainly not.", "All of Europe! Somebody form a government. Then another.", "Victory! Medals for everyone. I have brought spares."],
+    "draw": ["A draw! Nobody loses, everybody claims it. Perfect politics.", "Let us all say we won, and have dinner.", "A beautiful compromise. I shall take the credit in the morning."]
+  },
+  "austria-hungary": {
+    "bounce": ["We advanced on {place} twice. Both of us were refused.", "Charming resistance, {them}. (I told him so. I told him in two languages.)", "The order to take {place} met the order not to."],
+    "dislodge": ["{place} is delighted to receive us. (It is not. I asked.)", "We have taken {place}. One of us is sorry.", "Do keep the curtains, {them}. We have our own. Two sets."],
+    "dislodged": ["We leave {place} with a waltz. (With a limp.)", "The situation at {place} was hopeless, but not serious.", "One of us has retreated. The other is being fetched."],
+    "betray": ["We signed your treaty, {them}. We also signed the other one.", "He is your friend. I never was. It balances.", "With the greatest affection, {them}: goodbye. (Without it: goodbye.)"],
+    "betrayed": ["{them}! And after two separate dinners!", "He trusted you. I kept the receipt for the knife.", "How elegant a stab. (It is still a stab, dear.)"],
+    "cut": ["We supported. We also objected. Then {them} arrived.", "The help needed two signatures. It got one, and a shell.", "Our assistance fell between two desks."],
+    "gain": ["{place} joins us. It will receive two of every form.", "Another province, another language for the menu. (Another quarrel.)", "{place} is ours. We shall disagree about it for generations."],
+    "lose": ["{place} has left the family. (Everybody does.)", "We have lost {place}. We were not sure which of us had it.", "One less province to translate for."],
+    "eliminated": ["The waltz is over. (I said we should have sat down.)", "We end as we lived: in duplicate.", "Fetch the good porcelain. (They took it, dear.)"],
+    "win": ["We rule everything! (Now we must agree on something.)", "Victory, signed twice and celebrated once.", "Europe is ours. How dreadful. How delightful."],
+    "draw": ["A draw. For once we are of one mind.", "Nobody has won. It feels like home.", "Peace with honour. (Peace with paperwork.)"]
+  },
+  "russia": {
+    "bounce": ["We marched on {place}. The road marched somewhere else.", "It did not work. We suspected.", "{them} stood in {place}. We stood in mud. Everybody stood."],
+    "dislodge": ["{place} is ours. Do not congratulate us. Something will happen.", "{them} has left {place}. We envy them already.", "We hoped it might work, and it worked. I am worried."],
+    "dislodged": ["We are driven from {place}. It turned out as usual.", "Good. {place} was cold. Now we go somewhere colder.", "We retreat. We have a great deal of retreat."],
+    "betray": ["{them}, you were a good neighbour. This is what happens to those.", "I am sorry, {them}. It was going too well.", "We hoped to stay friends. But we also hoped for {place}."],
+    "betrayed": ["Ah. {them}. I had left the door open so you would not break it.", "Betrayal. At last, something I prepared for.", "I am not angry. I will simply outlive you."],
+    "cut": ["We sent help. The help is stuck near a river.", "The support was cut. So were the telegraph, the bridge and the soup.", "{them} attacked the only part that was working."],
+    "gain": ["{place} is ours. More land to be sad in.", "We have {place}. Winter will arrive there on Monday.", "Another province. It did not ask how we are. Wise."],
+    "lose": ["We lost {place}. It is all right. It was lost before.", "{place} is gone. We still have the distance.", "Take {place}. You will see."],
+    "eliminated": ["It is finished. It could have been worse. No, it could not.", "We are gone. The snow will stay and explain.", "I always said so. I take no pleasure in it. A little."],
+    "win": ["We have won. I do not trust it.", "Victory. Somebody check it for holes.", "All Europe is ours. Now all of it is our fault."],
+    "draw": ["A draw. The happiest ending we know.", "Nobody wins. This I have been saying.", "Peace, then. Until the roads dry."]
+  },
+  "turkey": {
+    "bounce": ["We went to {place} and met ourselves coming back.", "Two guests at one door, {them}. The door won.", "My donkey refused {place}. He is the wiser of us."],
+    "dislodge": ["{them} lent me {place}. They do not know it yet.", "The house at {place} was full. I helped somebody leave.", "I asked {place} who owned it. It said: whoever is asking."],
+    "dislodged": ["I have not lost {place}. I know exactly where it is.", "We leave {place} facing it, so as not to be rude.", "A pot that is taken may yet have a child. Keep {place} warm."],
+    "betray": ["You said trust is a bridge, {them}. I have opened a toll.", "We drank forty cups together. This is for the forty-first.", "I promised you the shade of my tree. I never mentioned the tree."],
+    "betrayed": ["{them}, you have sawn the branch. Let us see who was sitting on it.", "I gave you tea. You kept the glass, the tray and {place}.", "The thief is clever. But what of the one who left the door? Also me."],
+    "cut": ["I was holding the ladder. {them} took the ground.", "Help was coming. It stopped to answer a question.", "The rope was strong until somebody used it."],
+    "gain": ["{place} has entered the harbour. There is a small fee.", "I was looking for my ring and found {place}.", "Welcome, {place}. Sit. The paperwork is only decorative."],
+    "lose": ["{place} is gone. Praise be that I was not in it.", "They took {place}, and with it the bills. Who is the fool?", "One cannot lose what one was sitting on backwards."],
+    "eliminated": ["The story ends. The moral will be along shortly.", "I leave as I arrived: facing the wrong way and content.", "The donkey is free. One of us had to win."],
+    "win": ["I set out for the well and came home with Europe.", "They ask how I won. I ask how they counted.", "All ports are open. All exits are by appointment."],
+    "draw": ["You have won, and you have won, and you also are right.", "Seven men, one blanket, and nobody warm. A fair peace.", "Let us divide it evenly. I shall hold the scales."]
+  }
+}
