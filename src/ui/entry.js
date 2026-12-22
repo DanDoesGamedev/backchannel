@@ -110,16 +110,19 @@ export class OrderEntry {
   }
 }
 
-const tag = u => `${u.type === 'army' ? 'A' : 'F'} ${u.at}`;
-export function describe(map, units, o) {
+// Orders as text. With `nm` (id -> place name) they read in full: "Army Paris → Burgundy".
+export function describe(map, units, o, nm = null) {
   const u = units.find(x => x.at === o.unit); if (!u) return '';
+  const place = nm ?? (id => id);
+  const tag = x => `${nm ? (x.type === 'army' ? 'Army' : 'Fleet') : (x.type === 'army' ? 'A' : 'F')} ${place(x.at)}`;
   const t = o.target && units.find(x => x.at === o.target);
+  const whom = t ? tag(t) : place(o.target);
   const coast = o.toCoast ? `/${o.toCoast}` : '';
   switch (o.type) {
     case 'hold': return `${tag(u)} holds`;
-    case 'move': return `${tag(u)} → ${o.to}${coast}${o.via ? ' (convoy)' : ''}`;
-    case 'support': return o.to ? `${tag(u)} supports ${t ? tag(t) : o.target} → ${o.to}` : `${tag(u)} supports ${t ? tag(t) : o.target} holding`;
-    case 'convoy': return `${tag(u)} convoys ${t ? tag(t) : o.target} → ${o.to}`;
+    case 'move': return `${tag(u)} → ${place(o.to)}${coast}${o.via ? ' (convoy)' : ''}`;
+    case 'support': return o.to ? `${tag(u)} supports ${whom} → ${place(o.to)}` : `${tag(u)} supports ${whom} holding`;
+    case 'convoy': return `${tag(u)} convoys ${whom} → ${place(o.to)}`;
   }
   return '';
 }

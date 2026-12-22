@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cells, area } from '../src/ui/voronoi.js';
+import { cells, area, roughen } from '../src/ui/voronoi.js';
 import { readFileSync } from 'node:fs';
 
 for (const f of ['test', 'classic']) {
@@ -13,3 +13,10 @@ for (const f of ['test', 'classic']) {
     assert.ok(Math.abs(total - m.view[0] * m.view[1]) < 1, `area ${total}`);
   });
 }
+
+test('hand-drawn borders: neighbours bend a shared edge the same way, the frame stays straight', () => {
+  const [l, r] = cells([[25, 50], [75, 48]], 100, 100).map(p => roughen(p, 100, 100, 0.09).map(q => q.map(n => n.toFixed(2)).join()));
+  const inner = l.filter(q => r.includes(q));
+  assert.ok(inner.length > 4, 'shared border has bends in common');
+  assert.ok(l.includes('0.00,0.00') && r.includes('100.00,100.00'));
+});

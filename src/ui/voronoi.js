@@ -26,3 +26,30 @@ function clip(poly, a, b) {
 }
 
 export const area = p => Math.abs(p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q[0] * r[1] - r[0] * q[1]; }, 0)) / 2;
+
+// Hand-drawn borders: bend each straight edge with noise seeded by its end points, so the two
+// provinces sharing an edge bend it the same way. Edges on the board frame stay straight.
+export function roughen(poly, w, h, wobble = 0.09) {
+  const onFrame = (a, b) => [0, w].some(x => Math.abs(a[0] - x) < .01 && Math.abs(b[0] - x) < .01) || [0, h].some(y => Math.abs(a[1] - y) < .01 && Math.abs(b[1] - y) < .01);
+  const out = [];
+  poly.forEach((a, i) => {
+    const b = poly[(i + 1) % poly.length];
+    const pts = onFrame(a, b) ? [a, b] : bend(a, b, wobble);
+    out.push(...pts.slice(0, -1));
+  });
+  return out;
+}
+const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s) - .5; };
+function bend(a, b, wobble) {
+  const flip = a[0] > b[0] + 1e-6 || (Math.abs(a[0] - b[0]) <= 1e-6 && a[1] > b[1]);
+  const [p, q] = flip ? [b, a] : [a, b];
+  const seed = Math.round(p[0] + q[0]) * 3.7 + Math.round(p[1] + q[1]) * 11.3;
+  const split = (u, v, k, depth) => {
+    const dx = v[0] - u[0], dy = v[1] - u[1];
+    if (!depth || Math.hypot(dx, dy) < 9) return [u, v];
+    const n = hash(seed + k) * 2 * wobble, m = [(u[0] + v[0]) / 2 - dy * n, (u[1] + v[1]) / 2 + dx * n];
+    return [...split(u, m, k * 2, depth - 1).slice(0, -1), ...split(m, v, k * 2 + 1, depth - 1)];
+  };
+  const line = split(p, q, 1, 4);
+  return flip ? line.reverse() : line;
+}
