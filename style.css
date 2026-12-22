@@ -92,7 +92,8 @@ p { margin:8px 0; }
 .counts { display:grid; grid-template-columns:repeat(auto-fill, minmax(168px, 1fr)); gap:2px 14px; margin:8px 0 12px; font-size:.88em; }
 .chip { display:flex; align-items:center; gap:7px; border-bottom:1px dotted var(--rule); padding:3px 0; } .chip em { margin-left:auto; font-style:normal; font-variant-numeric:tabular-nums; }
 .chip i { flex:none; width:13px; height:13px; border:1px solid var(--ink); }
-.who { border-left:8px solid var(--c); padding:2px 12px; margin:8px 0; font-size:1.08em; } .who span { color:var(--ink-2); }
+.bust { width:132px; margin:8px auto; } .bust svg { display:block; width:100%; height:auto; } .bust.mini { flex:none; width:56px; margin:0; }
+.who { display:flex; align-items:center; gap:12px; border-left:8px solid var(--c); padding:0 0 0 10px; margin:8px 0; font-size:1.08em; } .who span { color:var(--ink-2); }
 .hint { margin:8px 0; min-height:2.8em; font-style:italic; }
 .place { margin:8px 0; padding:6px 10px; background:var(--paper-2); font-size:.9em; }
 .row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }

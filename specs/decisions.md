@@ -29,3 +29,4 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | On a phone the board closes in on the acting power's units; full place names appear once zoomed in | 75 labels are unreadable at 390 px | |
 | 2026-12-22 | Joke place names stay a setting ("Place names: as gossiped") and show on the place card; proper names are the default | Newcomers need the real names to learn the map | |
 | 2026-12-22 | The template's art modules (`stack/art`) are not used: they draw canvas sprites, and this game is SVG and DOM | Nothing for them to draw | |
+| 2026-12-22 | Commander portraits are SVG strings drawn in code (`src/ui/portrait.js`); each commander's hat, hair, coat and props are data. `node scripts/portraits.mjs` prints a contact sheet. Hand-drawn final art can replace them behind the same `portrait(commander, mood, colour)` call | Issue #19 asks for a placeholder first and no paid generator | |
