@@ -1,0 +1,60 @@
+name: Match server
+
+# The Cloudflare Worker behind "By post" (server/). Set-up steps: specs/online-setup.md
+# Pull requests: check that it bundles. Main: deploy, if the Cloudflare secrets exist; otherwise say so and stop, green.
+
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', 'src/season.js', 'src/engine/**', 'src/bots/**', 'data/**', '.github/workflows/server.yml']
+  pull_request:
+    paths: ['server/**', 'src/season.js', 'src/engine/**', 'src/bots/**', 'data/**', '.github/workflows/server.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server-${{ github.ref }}
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes wrangler@4 deploy --dry-run --config server/wrangler.jsonc
+
+  deploy:
+    needs: bundle
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      HOST_CODE: ${{ secrets.BACKCHANNEL_HOST_CODE }}
+    steps:
+      - id: ready
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Not deployed: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not set yet. See specs/online-setup.md"; fi
+      - if: steps.ready.outputs.yes
+        uses: actions/checkout@v4
+      - if: steps.ready.outputs.yes
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.ready.outputs.yes
+        name: Deploy
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4 deploy --config server/wrangler.jsonc | tee out.txt
+          grep -o 'https://[a-z0-9.-]*workers\.dev' out.txt | head -1 | sed 's/^/Server address: /' >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.ready.outputs.yes && env.HOST_CODE != ''
+        name: Set the host code
+        run: printf '%s' "$HOST_CODE" | npx --yes wrangler@4 secret put HOST_CODE --config server/wrangler.jsonc

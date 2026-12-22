@@ -1,14 +1,15 @@
-// Backchannel: local hotseat build. Orders for each power are entered in turn on one device,
-// hidden between turns, then the rules engine (src/engine) resolves the season.
-import { advance, buildSites, events, exchanges, newGame, noteFriends, powersOf } from './src/engine/index.js';
-import { rng } from './src/engine/rng.js';
-import { botOrders, LEVELS } from './src/bots/bot.js';
+// Backchannel: the page. Orders are entered here, then src/season.js resolves the season: on this device
+// for local games, on the server for matches by post (src/ui/post.js).
+import { buildSites, exchanges, newGame, powersOf } from './src/engine/index.js';
+import { isOver, pendingFor, playSeason } from './src/season.js';
+import { LEVELS } from './src/bots/bot.js';
 import { OrderEntry, describe } from './src/ui/entry.js';
 import { createMapView } from './src/ui/mapview.js';
 import { $, h, kidsOf } from './src/ui/dom.js';
 import { closeDialogue, dialogue } from './src/ui/dialogue.js';
 import { portrait } from './src/ui/portrait.js';
 import { firstUnmet, lessonState } from './src/ui/lessons.js';
+import { postOffice } from './src/ui/post.js';
 import * as settings from './src/ui/settings.js';
 import * as sound from './src/ui/sound.js';
 
@@ -35,14 +36,14 @@ const boardHost = $('#board'), panel = $('#panel'), app = $('#app');
 let screenKey = '';
 // Same screen redrawn (a tap on the board): keep the scroll position. New screen: start at the top.
 const setPanel = (...kids) => {
-  const key = save ? `${save.screen}|${save.queue?.[0]}|${save.state.phase}|${save.state.year}${save.state.season}` : 'menu';
+  const key = save ? `${save.screen}|${save.post?.thread}|${save.queue?.[0]}|${save.state.phase}|${save.state.year}${save.state.season}` : 'menu';
   const top = key === screenKey ? panel.scrollTop : 0;
   screenKey = key; panel.replaceChildren(...kidsOf(kids)); panel.scrollTop = top;
 };
 let save = null, map = null, view = null, entry = null, ui = {}; // ui: transient screen state
 
 // ---------- persistence ----------
-const persist = () => save.lesson != null || localStorage.setItem(SAVE, JSON.stringify(save));
+const persist = () => save.lesson != null || save.post || localStorage.setItem(SAVE, JSON.stringify(save));
 const loadSave = () => { try { return JSON.parse(localStorage.getItem(SAVE)); } catch { return null; } };
 const clearSave = () => localStorage.removeItem(SAVE);
 
@@ -55,18 +56,11 @@ const COASTS = { nc: 'north coast', sc: 'south coast', ec: 'east coast' };
 const unitName = u => `${u.type === 'army' ? 'Army' : 'Fleet'} ${nameOf(u.at)}`;
 
 // ---------- who has to act ----------
-function pendingFor(state) {
-  if (state.phase === 'orders') return [...new Set(state.units.map(u => u.power))];
-  if (state.phase === 'retreats') return [...new Set(state.dislodged.map(d => d.power))];
-  if (state.phase === 'builds') return Object.keys(state.adjust);
-  return [];
-}
 const isHuman = p => (save.seats?.[p] ?? 'human') === 'human';
 const humansPending = state => pendingFor(state).filter(isHuman);
 const humans = () => mapPowers(map).filter(isHuman);
 const mapPowers = m => powers.map(p => p.id).filter(id => m.start.units.some(u => u.power === id) || Object.values(m.territories).some(t => t.home === id));
 const solo = () => humans().length === 1;
-const isOver = s => !!(s.winner || s.draw);
 const phaseTitle = s => isOver(s) ? 'Game over' : `${s.season === 'spring' ? 'Spring' : 'Autumn'} ${s.year}: ${{ orders: 'orders', retreats: 'retreats', builds: 'builds and disbands' }[s.phase]}`;
 
 // ---------- boot ----------
@@ -110,7 +104,7 @@ const settingsList = () => h('div', { class: 'settings' }, settings.ROWS.map(r =
 }));
 
 function menu() {
-  closeDialogue(); app.classList.add('menu'); view?.destroy(); view = null; map = null; save = null;
+  post.leave(); closeDialogue(); app.classList.add('menu'); view?.destroy(); view = null; map = null; save = null;
   const old = loadSave();
   setPanel(
     h('h1', {}, 'Backchannel'),
@@ -121,6 +115,7 @@ function menu() {
     h('button', { class: old || taught() ? 'choice' : 'primary', onclick: () => lesson(0) }, old || taught() ? [h('b', {}, 'See the Permanent Secretary'), h('span', {}, 'The rules again, in seven short lessons.')] : 'New here? See the Permanent Secretary'),
     h('h2', {}, 'Begin a war'),
     Object.entries(MAPS).filter(([, m]) => !m.hidden).map(([id, m]) => h('button', { class: 'choice', onclick: () => setup(id) }, h('b', {}, m.label), h('span', {}, m.blurb))),
+    post.menuBits(),
     h('details', {}, h('summary', {}, 'How to play'), h('ul', {},
       h('li', {}, 'Play alone against computer ministries, or pass one device from hand to hand. Each season every power secretly orders each unit to hold, move, support or convoy.'),
       h('li', {}, 'All orders are opened together. A move succeeds only if it is stronger than what it meets. Each support adds 1.'),
@@ -178,6 +173,10 @@ function graduate() {
   dialogue(app, [{ bust: () => bust(null, 'smug'), name: 'The Permanent Secretary', text: course.farewell, side: 'left' }], { lastLabel: 'Very good' }).then(() => { if (app.classList.contains('menu') && !save) setup('blacksea'); });
 }
 
+const seatRow = (p, m, value, choices, onpick) => h('div', { class: 'seat', style: `--c:${power(p).colour}` }, bust(p, 'neutral', 'mini'),
+  h('label', { for: `seat-${p}` }, h('b', {}, power(p).name), m.seats?.[p] && h('span', { class: 'small' }, m.seats[p])),
+  h('select', { id: `seat-${p}`, onchange: e => onpick(e.target.value) }, choices.map(([v, l]) => h('option', { value: v, selected: value === v }, l))));
+
 // Who sits where, and for how long.
 async function setup(id) {
   const m = await loadMap(id), ids = mapPowers(m), saved = loadSave();
@@ -192,14 +191,12 @@ async function setup(id) {
       h('div', { class: 'row' },
         h('button', { class: people === 1 ? 'on' : '', onclick: () => { const me = ids.find(p => seats[p] === 'human') ?? ids[0]; ids.forEach(p => { if (p !== me && seats[p] === 'human') seats[p] = 'normal'; }); seats[me] = 'human'; draw(); } }, 'Just me'),
         h('button', { class: people === ids.length ? 'on' : '', onclick: () => { ids.forEach(p => { seats[p] = 'human'; }); draw(); } }, 'All people, one device')),
-      ids.map(p => h('div', { class: 'seat', style: `--c:${power(p).colour}` }, bust(p, 'neutral', 'mini'),
-        h('label', { for: `seat-${p}` }, h('b', {}, power(p).name), m.seats?.[p] && h('span', { class: 'small' }, m.seats[p])),
-        h('select', { id: `seat-${p}`, onchange: e => {
-          const was = ids.find(q => q !== p && seats[q] === 'human'), alone = people === 1;
-          seats[p] = e.target.value;
-          if (alone && seats[p] === 'human') seats[was] = 'normal'; // playing alone: taking a chair leaves the old one
-          draw();
-        } }, choices.map(([v, l]) => h('option', { value: v, selected: seats[p] === v }, l))))),
+      ids.map(p => seatRow(p, m, seats[p], choices, v => {
+        const was = ids.find(q => q !== p && seats[q] === 'human'), alone = people === 1;
+        seats[p] = v;
+        if (alone && v === 'human') seats[was] = 'normal'; // playing alone: taking a chair leaves the old one
+        draw();
+      })),
       people === 1 && h('p', { class: 'small' }, 'Playing alone: choose “A person” on another power to switch to it.'),
       h('h2', {}, 'How long?'),
       h('div', { class: 'row' },
@@ -216,7 +213,9 @@ function render(fresh = false) {
   app.classList.remove('menu');
   const s = save.state;
   if (save.screen === 'results') return results(fresh);
+  if (save.screen === 'letters') return post.letters();
   if (isOver(s)) return over();
+  if (save.screen === 'wait') return post.wait();
   const who = save.queue[0];
   if (save.screen === 'pass') return pass(who);
   if (s.phase === 'orders') return ordersScreen(who);
@@ -224,7 +223,8 @@ function render(fresh = false) {
   return buildScreen(who);
 }
 
-const statusBar = () => save.lesson != null ? h('div', { class: 'status' }, h('b', {}, 'Instruction'), h('button', { class: 'ghost', onclick: menu }, 'Leave')) : h('div', { class: 'status' }, h('b', {}, phaseTitle(save.state)), h('span', { class: 'small' }, `First to ${map.win_centres}${save.state.last_year ? `, or ${save.state.last_year}` : ''}`));
+const statusBar = () => save.post ? [statusLine(), post.bar()] : statusLine();
+const statusLine = () => save.lesson != null ? h('div', { class: 'status' }, h('b', {}, 'Instruction'), h('button', { class: 'ghost', onclick: menu }, 'Leave')) : h('div', { class: 'status' }, h('b', {}, phaseTitle(save.state)), h('span', { class: 'small' }, `First to ${map.win_centres}${save.state.last_year ? `, or ${save.state.last_year}` : ''}`));
 const centreCounts = () => {
   const n = {}; for (const p of Object.values(save.state.centres)) n[p] = (n[p] ?? 0) + 1;
   return h('div', { class: 'counts' }, ...powers.filter(p => n[p.id] || save.state.units.some(u => u.power === p.id)).map(p =>
@@ -367,31 +367,22 @@ function buildScreen(who) {
 const send = (who, orders) => corrected(orders) || submit(who, orders);
 function submit(who, orders) {
   sound.play('seal');
+  if (save.post) return post.seal(orders);
   save.collected[who] = orders; save.queue.shift(); ui = {}; entry = null;
   if (save.queue.length) { save.screen = 'pass'; persist(); return render(); }
   resolveSeason();
 }
 
-// Open every order at once. Phases with only computers to act are played straight through.
+// Open every order at once.
 function resolveSeason() {
-  const log = [], talk = [], first = save.state;
-  let report = null;
-  do {
-    const prev = save.state, rand = rng(`${save.seed}-${prev.year}-${prev.season}-${prev.phase}`);
-    const theirs = save.lesson != null ? course.lessons[save.lesson].others ?? [] : pendingFor(prev).filter(p => !isHuman(p)).flatMap(p => botOrders(map, prev, p, save.seats[p], bots, rand));
-    const next = advance(map, prev, [...Object.values(save.collected).flat(), ...theirs]);
-    if (prev.phase === 'orders') { save.turn = (save.turn ?? 0) + 1; report = next.report; }
-    talk.push(...events(prev, next, { friends: save.friends, turn: save.turn, window: tunables.banter.friend_seasons }));
-    if (prev.phase === 'orders') save.friends = noteFriends(save.friends, prev, report, save.turn);
-    log.push(...dispatches(prev, next));
-    const { report: _, lost, ...clean } = next;
-    save.state = clean; save.collected = {};
-  } while (save.lesson == null && !isOver(save.state) && save.state.phase !== 'orders' && !humansPending(save.state).length);
-  save.results = { report, lines: log, was: first }; save.screen = 'results';
-  sound.play(save.state.winner ? 'win' : report?.dislodged.length ? 'cannon' : report?.moves.some(m => !m.success) ? 'bounce' : 'telegraph', .25);
+  const first = save.state, others = save.lesson != null ? course.lessons[save.lesson].others ?? [] : null;
+  const r = playSeason({ map, ...save }, Object.values(save.collected).flat(), { bots, friendSeasons: tunables.banter.friend_seasons, others });
+  Object.assign(save, { state: r.state, friends: r.friends, turn: r.turn, collected: {}, screen: 'results',
+    results: { report: r.report, lines: r.steps.flatMap(x => dispatches(x.prev, x.next)), was: first } });
   persist(); render(true);
-  if (save.lesson == null && settings.get('banter') === 'on') gossipRound(exchanges(talk, lines, { max: tunables.banter.max_exchanges }));
+  if (save.lesson == null) banter(r.talk);
 }
+const banter = talk => { if (settings.get('banter') === 'on') gossipRound(exchanges(talk, lines, { max: tunables.banter.max_exchanges })); };
 
 // One line per thing that happened.
 function dispatches(prev, next) {
@@ -442,13 +433,14 @@ function drawResults(fresh, stay = false) {
 
 function results(fresh) {
   const r = save.results, s = save.state;
+  if (fresh) sound.play(s.winner ? 'win' : r.report?.dislodged.length ? 'cannon' : r.report?.moves.some(m => !m.success) ? 'bounce' : 'telegraph', .25);
   if (save.lesson != null) return lessonResults();
   drawResults(fresh);
   setPanel(statusBar(), h('h2', {}, `Dispatches from ${r.was.season} ${r.was.year}`),
     h('ul', { class: 'log' }, ...(r.lines.length ? r.lines : [{ text: 'Nobody moved. Every ministry claims this was the plan.' }]).map(l => h('li', { class: l.ok === true ? 'ok' : l.ok === false ? 'bad' : '' }, l.text))),
     centreCounts(),
     !isOver(s) && !humansPending(s).length && s.phase === 'orders' && h('p', { class: 'hint' }, 'Your ministry has closed. You may watch the others from the gallery.'),
-    h('button', { class: 'primary', onclick: () => { if (!isOver(s)) return nextTurn(); save.screen = 'over'; persist(); over(); } }, isOver(s) ? 'See result' : `Next: ${phaseTitle(s)}`));
+    h('button', { class: 'primary', onclick: () => { if (save.post) return post.news(); if (!isOver(s)) return nextTurn(); save.screen = 'over'; persist(); over(); } }, isOver(s) ? 'See result' : `Next: ${phaseTitle(s)}`));
 }
 
 function over() {
@@ -456,13 +448,13 @@ function over() {
   const s = save.state, p = s.winner && power(s.winner), sat = s.draw?.map(power);
   view.draw({ units: s.units, centres: s.centres, highlights: {} });
   const outright = p && Object.values(s.centres).filter(x => x === p.id).length >= map.win_centres;
-  setPanel(h('div', { class: 'envelope', style: `--c:${(p ?? sat[0]).colour}` },
+  setPanel(save.post && post.bar(), h('div', { class: 'envelope', style: `--c:${(p ?? sat[0]).colour}` },
     h('p', { class: 'small' }, `${s.season === 'spring' ? 'Spring' : 'Autumn'} ${s.year}`),
     h('h2', {}, p ? `${p.name} wins` : 'A draw'),
     p ? [bust(p.id, 'smug'), h('p', { class: 'small' }, commander(p.id).name), h('p', {}, outright ? 'Europe has been informed.' : 'Most centres when the money ran out.')]
       : [h('div', { class: 'row busts' }, sat.map(x => bust(x.id, 'neutral', 'mini'))), h('p', {}, `Shared by ${sat.map(x => x.name).join(', ')}.`)],
     centreCounts(),
-    h('button', { class: 'primary', onclick: () => { clearSave(); menu(); } }, 'New game')));
+    h('button', { class: 'primary', onclick: () => { if (!save.post) clearSave(); menu(); } }, save.post ? 'To the title page' : 'New game')));
 }
 
 // ---------- start ----------
@@ -474,11 +466,21 @@ settings.onChange(v => {
   view?.rename();
 });
 if (new URLSearchParams(location.search).has('fresh')) clearSave();
-const old = loadSave();
-if (old) resume(); else menu();
+const post = postOffice({
+  tunables, bots, power, commander, bust, sound, setPanel, menu, openMap, loadMap, mapPowers, seatRow, statusBar, whoBar, centreCounts, drawBoard, render, dispatches, banter,
+  save: () => save, setSave: v => { save = v; }, mapLabel: id => MAPS[id].label, mapChoices: () => Object.entries(MAPS).filter(([, m]) => !m.hidden).map(([id, m]) => [id, m.label]),
+  resetEntry: () => { ui = {}; entry = null; }, focus: who => view.fit(myPlaces(who)), orders: () => entry?.toOrders() ?? null,
+  edit: orders => { // reopen a sealed envelope
+    ui = {}; if (save.state.phase !== 'orders') return render();
+    entry = new OrderEntry(map, save.state.units, save.queue[0]); for (const o of orders) entry.setOrder(o);
+    ordersScreen(save.queue[0], true); view.fit(myPlaces(save.queue[0]));
+  },
+});
+const invited = post.on && post.fromHash();
+if (invited) post.open(invited); else if (loadSave()) resume(); else menu();
 
 // a saved game auto-resumes on load, so go to the title screen directly instead of reloading
 window.DDGDMenu?.setup({
   playing: () => !app.classList.contains('menu'), toTitle: menu,
-  settings: settings.ROWS.map(r => ({ label: () => settings.text(r), click: () => { settings.next(r); if (entry) ordersScreen(save.queue[0], true); else if (view) render(); } })),
+  settings: settings.ROWS.map(r => ({ label: () => settings.text(r), click: () => { settings.next(r); if (entry) ordersScreen(save.queue[0], true); else if (view && !save.post?.thread) render(); } })),
 });
