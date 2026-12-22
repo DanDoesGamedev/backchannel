@@ -23,3 +23,9 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-21 | Hotseat saves to localStorage (`backchannel.save.v1`); each power's orders are held out of view until the season resolves | Issue #11 | |
 | 2026-12-21 | Mobile: board is 52dvh on top, panel below; pinch, drag, wheel and +/- buttons zoom. Checked at 390x844 (touch) and 1440x900. Desktop-only limitation: none known | Per repo rule | |
 | 2026-12-22 | Commander cast lives in `data/commanders.json` (look, voice, idea, palette, five sample lines); `powers.json` points to it with `commander`. Names follow the design table, with the locked power names | Issues #3, #17, #18 | |
+| 2026-12-22 | Interface theme: war-office desk of 1901 (parchment map, engraved coasts, mahogany frame, brass, sealing wax, newspaper title page, telegram-type orders). Fonts are self-hosted: Old Standard TT, Special Elite, UnifrakturCook | Dan asked for a WW1 / old-war-nobility interface; replaces the dark navy and cyan default | |
+| 2026-12-22 | Province borders are bent with seeded noise so they look hand-drawn; the tiling and adjacency data do not change | Straight Voronoi edges looked like a tech demo | 2026-12-21 outline row (look only) |
+| 2026-12-22 | Counters differ by shape as well as colour: shield with swords = army, lozenge with anchor = fleet | Readable without relying on colour or a letter | |
+| 2026-12-22 | On a phone the board closes in on the acting power's units; full place names appear once zoomed in | 75 labels are unreadable at 390 px | |
+| 2026-12-22 | Joke place names stay a setting ("Place names: as gossiped") and show on the place card; proper names are the default | Newcomers need the real names to learn the map | |
+| 2026-12-22 | The template's art modules (`stack/art`) are not used: they draw canvas sprites, and this game is SVG and DOM | Nothing for them to draw | |
