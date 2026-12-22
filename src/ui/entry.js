@@ -116,7 +116,7 @@ export function describe(map, units, o, nm = null) {
   const place = nm ?? (id => id);
   const tag = x => `${nm ? (x.type === 'army' ? 'Army' : 'Fleet') : (x.type === 'army' ? 'A' : 'F')} ${place(x.at)}`;
   const t = o.target && units.find(x => x.at === o.target);
-  const whom = t ? tag(t) : place(o.target);
+  const whom = t ? tag(t) : o.target && place(o.target);
   const coast = o.toCoast ? `/${o.toCoast}` : '';
   switch (o.type) {
     case 'hold': return `${tag(u)} holds`;

@@ -51,3 +51,12 @@ test('fleets on land cannot convoy; describe reads naturally', () => {
   const e = make('britain'); e.tap('lon'); assert.equal(e.canConvoy(), false);
   assert.equal(describe(map, units, { unit: 'gas', type: 'support', target: 'par', to: 'bur' }), 'A gas supports A par → bur');
 });
+
+test('describe with full names: every order type, including those with no target', () => {
+  const nm = id => map.territories[id].name; // throws on an unknown id, as the page does
+  const say = o => describe(map, units, o, nm);
+  assert.equal(say({ unit: 'par', type: 'hold' }), 'Army Paris holds');
+  assert.equal(say({ unit: 'par', type: 'move', to: 'bur' }), 'Army Paris → Burgundy');
+  assert.equal(say({ unit: 'gas', type: 'support', target: 'par', to: 'bur' }), 'Army Gascony supports Army Paris → Burgundy');
+  assert.equal(say({ unit: 'eng', type: 'convoy', target: 'lon', to: 'bel' }), 'Fleet English Channel convoys Army London → Belgium');
+});
