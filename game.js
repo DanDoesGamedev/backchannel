@@ -81,7 +81,8 @@ function menu() {
       h('li', {}, 'Orders resolve together. A move wins only if it is stronger than what it hits; each support adds 1.'),
       h('li', {}, 'An attack on a supporting unit cuts its support. Equal strength means a bounce.'),
       h('li', {}, 'Autumn: centres change hands. More centres than units earns builds; fewer forces disbands.'),
-      h('li', {}, 'Win by holding the target number of supply centres.'))));
+      h('li', {}, 'Win by holding the target number of supply centres.'))),
+    h('a', { class: 'ddgd-quit', href: '/' }, 'Quit game'));
   boardHost.replaceChildren();
 }
 
@@ -255,3 +256,6 @@ function over() {
 if (new URLSearchParams(location.search).has('fresh')) clearSave();
 const old = loadSave();
 if (old) resume(); else menu();
+
+// a saved game auto-resumes on load, so go to the title screen directly instead of reloading
+window.DDGDMenu?.setup({ playing: () => !app.classList.contains('menu'), toTitle: menu });
